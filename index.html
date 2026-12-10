@@ -165,6 +165,24 @@
       more than half of all logged sales. Only Restore from backup may
       bypass this (force:true). Do not remove or weaken it.
 
+   7. Saves MERGE, they never overwrite (mergeAll / syncBase in the sync
+      section). Before every save the app re-reads the Sheet and does a
+      three-way merge: what this device last got from the Sheet (syncBase),
+      what is on this device now, and what is on the Sheet now. Sales,
+      expenses and other records added on any device are kept; a record is
+      only removed when someone actually deleted it. After posting it reads
+      the Sheet back and re-merges if another device wrote at the same
+      moment. Unsaved changes are also kept in this browser's localStorage
+      and merged back in on the next open, so a refresh or a failed save
+      cannot lose them. This replaced the old "send my whole copy" save,
+      which let a phone or tab holding an older copy silently wipe sales
+      logged on another device (lost Modern Market sales, Dec 2026).
+      Deletions are recorded in itemOverrides.__deleted so that a record
+      missing from the Sheet because two phones saved at the same instant is
+      written back instead of being treated as deleted. One check runs 4s
+      after the last save to do that (a one-off setTimeout, NOT polling).
+      Never go back to posting this device's state without merging.
+
    6. Logged sales store their own unitPrice and unitCost. Revenue and
       food cost for a sale must come from lineUnitPrice()/lineUnitCost(),
       never from today's sellPrice()/productCost(), or editing costs or
@@ -610,6 +628,131 @@ function timeAgo(ts){
   return Math.floor(m/60)+"h ago";
 }
 
+/* ===================== SYNC ENGINE: three-way merge (see item 7 at the top) ===================== */
+const SYNC_KEYS = ["itemOverrides","portionOverrides","priceOverrides","customItems","equipmentLog","purchaseLog","homeOrders",
+  "sauceLog","batchLog","popupEvents","venues","tithePayments","supplierDetails","customSuppliers","itemArchived","ownerDrawLog","reserveFloor"];
+const SYNC_MAPS = ["itemOverrides","portionOverrides","priceOverrides","supplierDetails","itemArchived"];
+const SYNC_LISTS = ["equipmentLog","purchaseLog","homeOrders","sauceLog","batchLog","venues","tithePayments","ownerDrawLog"];
+const PENDING_KEY = "beefx-pending-v1";
+let syncBase = null;          // the Sheet's data as this device last saw it
+let saveChain = Promise.resolve();
+const clone = o => JSON.parse(JSON.stringify(o===undefined?null:o));
+// Compares content, ignoring key order (the Sheet doesn't always keep the order keys were written in).
+function stableStr(v){
+  if(v===undefined) return "null";
+  if(v===null || typeof v!=="object") return JSON.stringify(v);
+  if(Array.isArray(v)) return "["+v.map(x=>x===undefined?"null":stableStr(x)).join(",")+"]";
+  return "{"+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+":"+stableStr(v[k])).join(",")+"}";
+}
+const same = (a,b) => stableStr(a)===stableStr(b);
+function pickData(src){ const o={}; SYNC_KEYS.forEach(k=>{ o[k]=src[k]; }); return clone(o); }
+function normalizeServer(p){
+  p = (p && typeof p==="object") ? p : {};
+  const o={};
+  SYNC_KEYS.forEach(k=>{
+    if(k==="reserveFloor") o[k] = p[k]!==undefined ? p[k] : 10000;
+    else if(SYNC_MAPS.includes(k)) o[k] = (p[k] && typeof p[k]==="object" && !Array.isArray(p[k])) ? p[k] : {};
+    else o[k] = Array.isArray(p[k]) ? p[k] : [];
+  });
+  return clone(o);
+}
+function applyData(d){ SYNC_KEYS.forEach(k=>{ state[k]=clone(d[k]); }); }
+// Whole value: take this device's version only if this device changed it.
+function merge3(b,l,sv){ return same(l,b) ? clone(sv) : clone(l); }
+function mergeMap(b,l,sv){
+  b=b||{}; l=l||{}; sv=sv||{}; const out={};
+  new Set([...Object.keys(b),...Object.keys(l),...Object.keys(sv)]).forEach(k=>{
+    const inB=k in b, inL=k in l, inS=k in sv;
+    if(inL && inB && same(l[k],b[k])){ if(inS) out[k]=clone(sv[k]); return; }       // untouched here → Sheet wins (or deleted there)
+    if(!inL && inB){ if(inS && !same(sv[k],b[k])) out[k]=clone(sv[k]); return; }     // deleted here (kept if edited elsewhere)
+    if(inL) out[k]=clone(l[k]); else if(inS) out[k]=clone(sv[k]);                     // changed/new here, or new on the Sheet
+  });
+  return out;
+}
+// Records are matched by id. Some old records share an id (bulk imports), so the 2nd record
+// with the same id is matched as "id#2", and so on; records with no id match by content.
+function keyed(list, keyOf){
+  const seen={};
+  return (Array.isArray(list)?list:[]).map(x=>{
+    let k = keyOf(x); if(k===undefined || k===null || k==="") k = "~"+JSON.stringify(x);
+    k = String(k); seen[k]=(seen[k]||0)+1;
+    return [seen[k]>1 ? k+"#"+seen[k] : k, x];
+  });
+}
+// Deletions are recorded as "tombstones" (itemOverrides.__deleted: {recordKey: time}).
+// Without them, a sale that one phone saved and another phone accidentally wrote over
+// would look exactly like a deleted sale and stay lost. With them, a record is only ever
+// dropped when some device really deleted it; anything else gets written back.
+const TOMB_DAYS = 120;
+function mergeList(b,l,sv,keyOf,inner,scope,T){
+  const kb=keyed(b,keyOf), kl=keyed(l,keyOf), ks=keyed(sv,keyOf);
+  const mb=new Map(kb), ml=new Map(kl), ms=new Map(ks);
+  const out=[], done=new Set();
+  const decide = k => {
+    const tk = scope+k;
+    if(T.dead[tk]) return null;                                   // deleted on some device
+    const inB=mb.has(k), inL=ml.has(k), inS=ms.has(k);
+    if(inL && inS) return inner ? inner(mb.get(k), ml.get(k), ms.get(k), tk) : merge3(mb.get(k), ml.get(k), ms.get(k));
+    if(inS && inB && !inL){ T.dead[tk]=Date.now(); return null; } // deleted on this device
+    if(inL) return clone(ml.get(k));                              // new here, or missing from the Sheet → write it (back)
+    if(inS) return clone(ms.get(k));                              // new on another device
+    return null;
+  };
+  [...ks, ...kl].forEach(([k])=>{ if(done.has(k)) return; done.add(k); const v=decide(k); if(v!==null) out.push(v); });
+  return out;
+}
+const byId = x => x && x.id;
+function mergeRecord(b,l,sv,nested){
+  b=b||{}; const out={};
+  new Set([...Object.keys(l),...Object.keys(sv)]).forEach(k=>{
+    if(nested[k]) out[k] = nested[k](b[k], l[k], sv[k]);
+    else if(!(k in l)) out[k]=clone(sv[k]);
+    else if(!(k in sv)) out[k]=clone(l[k]);
+    else out[k]=merge3(b[k], l[k], sv[k]);
+  });
+  return out;
+}
+function mergeAll(base, local, server){
+  base = base || normalizeServer({});
+  const io = o => (o && o.itemOverrides && o.itemOverrides.__deleted) || {};
+  const T = { dead: Object.assign({}, io(base), io(server), io(local)) };
+  const mergeDay = (b,l,sv,p) => mergeRecord(b,l,sv,{
+    entries:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/entries:",T),
+    allocations:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/allocations:",T),
+    expenses:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/expenses:",T)
+  });
+  const mergeEvent = (b,l,sv,p) => mergeRecord(b,l,sv,{ days:(x,y,z)=>mergeList(x,y,z,byId,mergeDay,p+"/days:",T) });
+  const out={};
+  SYNC_LISTS.forEach(k=> out[k]=mergeList(base[k], local[k], server[k], byId, null, k+":", T));
+  out.customItems = mergeList(base.customItems, local.customItems, server.customItems, x=>x && x.name, null, "customItems:", T);
+  out.customSuppliers = mergeList(base.customSuppliers, local.customSuppliers, server.customSuppliers, x=>x, null, "customSuppliers:", T);
+  out.popupEvents = mergeList(base.popupEvents, local.popupEvents, server.popupEvents, byId, mergeEvent, "popupEvents:", T);
+  out.reserveFloor = merge3(base.reserveFloor, local.reserveFloor, server.reserveFloor);
+  const strip = o => { const c=Object.assign({}, (o && o.itemOverrides) || {}); delete c.__deleted; return c; };
+  SYNC_MAPS.forEach(k=> out[k]=mergeMap(k==="itemOverrides"?strip(base):base[k], k==="itemOverrides"?strip(local):local[k], k==="itemOverrides"?strip(server):server[k]));
+  const cutoff = Date.now() - TOMB_DAYS*86400000, dead={};
+  Object.keys(T.dead).forEach(k=>{ if(T.dead[k]>cutoff) dead[k]=T.dead[k]; });
+  if(Object.keys(dead).length) out.itemOverrides.__deleted = dead;
+  return out;
+}
+async function fetchServer(){
+  const bustUrl = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.includes("?") ? "&" : "?") + "cb=" + Date.now();
+  const res = await fetch(bustUrl, {method:"GET", cache:"no-store"});
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  return normalizeServer(await res.json());
+}
+async function postServer(body){
+  const res = await fetch(APPS_SCRIPT_URL, { method:"POST", cache:"no-store",
+    headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(body) }); // text/plain avoids a CORS preflight
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  return res.text();
+}
+// Unsaved work survives a refresh, a closed tab or a failed save.
+function savePending(){ try{ localStorage.setItem(PENDING_KEY, JSON.stringify({at:Date.now(), base:syncBase, local:pickData(state)})); }catch(e){} }
+function clearPending(){ try{ localStorage.removeItem(PENDING_KEY); }catch(e){} }
+function readPending(){ try{ const t=localStorage.getItem(PENDING_KEY); return t ? JSON.parse(t) : null; }catch(e){ return null; } }
+function hasPending(){ return !!readPending(); }
+
 async function loadData(isInitial){
   if(!APPS_SCRIPT_URL) return false;
   try{
@@ -621,6 +764,16 @@ async function loadData(isInitial){
     const res = await fetch(bustUrl, {method:"GET", cache:"no-store"});
     if(!res.ok) throw new Error("HTTP "+res.status);
     const p = await res.json();
+    // After the first load, a refresh MERGES: anything on this device not yet saved is kept.
+    if(hasLoadedOnce && syncBase){
+      const server = normalizeServer(p);
+      applyData(mergeAll(syncBase, pickData(state), server));
+      syncBase = server;
+      lastLoadedCounts = dataCounts(server);
+      syncStatus.lastLoadedAt = Date.now();
+      if(!same(pickData(state), server)) savePending();
+      return true;
+    }
     console.log("[BeefX DEBUG] loadData received popupEvents count:", (p.popupEvents||[]).length,
       "| entries total:", (p.popupEvents||[]).reduce((a,e)=>a+e.days.reduce((b,d)=>b+d.entries.length,0),0));
     if(p && typeof p==="object" && Object.keys(p).length>0){
@@ -645,7 +798,13 @@ async function loadData(isInitial){
       state.reserveFloor = p.reserveFloor!==undefined ? p.reserveFloor : 10000;
       syncStatus.lastLoadedAt = Date.now();
     }
+    syncBase = normalizeServer(p);
     lastLoadedCounts = dataCounts(p||{});
+    // Work that never reached the Sheet last time (failed save, refresh mid-save) is merged back in.
+    const pending = readPending();
+    if(pending && pending.local){
+      applyData(mergeAll(pending.base || syncBase, normalizeServer(pending.local), syncBase));
+    }
     applyCostingMigration();
     hasLoadedOnce = true;
     return true;
@@ -655,60 +814,91 @@ async function loadData(isInitial){
     return false;
   }
 }
-async function saveData(opts){
+// Saves run one at a time, in order, so two quick taps never race each other.
+function saveData(opts){
+  const run = saveChain.then(()=>doSave(opts));
+  saveChain = run.catch(()=>{});
+  return run;
+}
+async function doSave(opts){
   if(!APPS_SCRIPT_URL){ showToast("Set up your Google Sheet connection first — see Setup"); return false; }
   const force = !!(opts && opts.force);
   if(!hasLoadedOnce && !force){
+    savePending();
     syncStatus.state="error"; syncStatus.lastError="not loaded"; updateSyncBadge();
-    showToast("Not saved — your data hasn't loaded yet. Tap Refresh, then try again.");
+    showToast("Not saved yet — kept on this phone. Tap Refresh to connect, then it will save.");
     return false;
   }
-  if(!force && lastLoadedCounts){
-    const now = dataCounts(state);
-    const wiped = ["popupEvents","venues","ownerDrawLog","tithePayments"].filter(k=>lastLoadedCounts[k]>0 && now[k]===0);
-    const lostSales = lastLoadedCounts.saleEntries>=10 && now.saleEntries < lastLoadedCounts.saleEntries*0.5;
-    if(wiped.length || lostSales){
-      const what = [...wiped.map(k=>({popupEvents:"all pop-ups",venues:"all venue notes",ownerDrawLog:"all owner's draws",tithePayments:"all tithe payments"}[k])), ...(lostSales?["more than half of all logged sales"]:[])].join(", ");
-      if(!confirm("This save would erase "+what+" from your Google Sheet. Only continue if you meant to delete them. Save anyway?")){
-        showToast("Not saved — tap Refresh to reload your data");
-        return false;
-      }
-    }
-  }
+  savePending();                       // safety copy first, in case the save never lands
   isWriting=true;
   syncStatus.state="saving"; updateSyncBadge();
-  const bodyToSend = {
-    itemOverrides:state.itemOverrides, portionOverrides:state.portionOverrides, priceOverrides:state.priceOverrides,
-    customItems:state.customItems, equipmentLog:state.equipmentLog, purchaseLog:state.purchaseLog, homeOrders:state.homeOrders,
-    sauceLog:state.sauceLog, batchLog:state.batchLog, popupEvents:state.popupEvents, venues:state.venues,
-    tithePayments:state.tithePayments, supplierDetails:state.supplierDetails, customSuppliers:state.customSuppliers,
-    itemArchived:state.itemArchived, ownerDrawLog:state.ownerDrawLog, reserveFloor:state.reserveFloor
-  };
-  console.log("[BeefX DEBUG] saveData sending popupEvents count:", (bodyToSend.popupEvents||[]).length,
-    "| entries total:", (bodyToSend.popupEvents||[]).reduce((a,e)=>a+e.days.reduce((b,d)=>b+d.entries.length,0),0));
   try{
-    const res = await fetch(APPS_SCRIPT_URL, {
-      method:"POST",
-      cache:"no-store",
-      headers:{"Content-Type":"text/plain;charset=utf-8"}, // avoids a CORS preflight to Apps Script
-      body: JSON.stringify(bodyToSend)
-    });
-    if(!res.ok) throw new Error("HTTP "+res.status);
-    const resText = await res.text();
-    console.log("[BeefX DEBUG] saveData server responded with:", resText);
+    let attempt=0, body, after;
+    while(true){
+      if(force){
+        body = pickData(state);        // Restore from backup: deliberate full overwrite
+      } else {
+        const server = await fetchServer();
+        body = mergeAll(syncBase, pickData(state), server);
+        if(attempt===0 && lastLoadedCounts){
+          const now = dataCounts(body);
+          const wiped = ["popupEvents","venues","ownerDrawLog","tithePayments"].filter(k=>lastLoadedCounts[k]>0 && now[k]===0);
+          const lostSales = lastLoadedCounts.saleEntries>=10 && now.saleEntries < lastLoadedCounts.saleEntries*0.5;
+          if(wiped.length || lostSales){
+            const what = [...wiped.map(k=>({popupEvents:"all pop-ups",venues:"all venue notes",ownerDrawLog:"all owner's draws",tithePayments:"all tithe payments"}[k])), ...(lostSales?["more than half of all logged sales"]:[])].join(", ");
+            if(!confirm("This save would erase "+what+" from your Google Sheet. Only continue if you meant to delete them. Save anyway?")){
+              syncStatus.state="idle"; updateSyncBadge();
+              showToast("Not saved — tap Refresh to reload your data");
+              return false;
+            }
+          }
+        }
+      }
+      await postServer(body);
+      after = await fetchServer();
+      attempt++;
+      // If another device wrote in the same moment, the Sheet won't match what we sent.
+      // Merge again against the Sheet as it is now (our base is unchanged, so our new
+      // sales still count as new) and send again.
+      if(force || same(after, body) || attempt>=3) break;
+    }
+    // Keep anything logged on this device while the save was running, and take in
+    // everything other devices added.
+    // (base stays this device's previous view of the Sheet, so changes made on this
+    // device count as changes and everything new on the Sheet is taken in)
+    applyData(mergeAll(force ? body : syncBase, pickData(state), after));
+    syncBase = after;
+    lastLoadedCounts = dataCounts(after);
+    if(same(pickData(state), after)) clearPending(); else savePending();
     lastLocalWrite=Date.now();
-    lastLoadedCounts = dataCounts(bodyToSend);
     syncStatus.state="idle"; syncStatus.lastSavedAt=Date.now(); syncStatus.lastError=null;
     updateSyncBadge();
+    if(!force) scheduleSaveCheck();
     return true;
   }catch(e){
     syncStatus.state="error"; syncStatus.lastError=String(e && e.message || e);
     updateSyncBadge();
-    showToast("Save failed — tap the status badge at the top to retry");
+    showToast("Save failed — kept on this phone. Tap the status badge to retry.");
     return false;
   } finally {
     isWriting=false;
   }
+}
+// One check a few seconds after the last save (not a timer that keeps running): if
+// another phone saved at the same instant and its copy didn't include this phone's
+// newest sales, they are written back. Each new save pushes the check back.
+let saveCheckTimer=null;
+function scheduleSaveCheck(){
+  clearTimeout(saveCheckTimer);
+  saveCheckTimer = setTimeout(async ()=>{
+    saveCheckTimer=null;
+    if(isWriting || !hasLoadedOnce) return;
+    try{
+      const server = await fetchServer();
+      if(!same(mergeAll(syncBase, pickData(state), server), server)) saveData();
+      else { syncBase = server; clearPending(); }
+    }catch(e){}
+  }, 4000);
 }
 async function retrySave(){
   showToast("Retrying save...");
@@ -739,7 +929,10 @@ function fmt(n,unit){ const r=Math.round((n||0)*100)/100; return r+(unit?" "+uni
 function escapeHtml(s){ if(s===undefined||s===null) return ""; return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
 
 /* ===================== CORE COSTING ENGINE (mirrors the sheet's SUMPRODUCT) ===================== */
-function getAllItems(){ return [...ITEM_DEFS, ...state.customItems]; }
+// Custom items that share a name with a built-in ingredient (e.g. one added in Inventory before
+// it existed here) are ignored, so the same ingredient is never counted twice in a recipe.
+function customOnly(){ const builtIn=new Set(ITEM_DEFS.map(i=>i.name)); return (state.customItems||[]).filter(i=>!builtIn.has(i.name)); }
+function getAllItems(){ return [...ITEM_DEFS, ...customOnly()]; }
 function isArchived(name){ return !!(state.itemArchived && state.itemArchived[name]); }
 function activeItems(){ return getAllItems().filter(i=>!isArchived(i.name)); }
 // useDefaults=true ignores every in-app edit and uses the built-in sheet values — used only to
@@ -1087,7 +1280,7 @@ function costingColumns(){
 }
 function costingIngredients(){
   // Built-in ingredients plus any you added in Inventory (finished patties are stock, not ingredients).
-  return [...ITEM_DEFS, ...state.customItems.filter(i=>!/ Patties( \(|$)/.test(i.name))].filter(i=>!isArchived(i.name));
+  return [...ITEM_DEFS, ...customOnly().filter(i=>!/ Patties( \(|$)/.test(i.name))].filter(i=>!isArchived(i.name));
 }
 function shortLabel(product){
   const l = productLabel(product);
@@ -1272,7 +1465,7 @@ function renderInventory(main){
 
   html += `<div class="cattitle">Costing ingredients</div>`;
   ITEM_DEFS.filter(i=>!isArchived(i.name)).forEach(i=> html += itemRowHtml(i.name));
-  const activeCustom = state.customItems.filter(i=>!isArchived(i.name));
+  const activeCustom = customOnly().filter(i=>!isArchived(i.name));
   if(activeCustom.length>0){
     html += `<div class="cattitle">Custom items</div>`;
     activeCustom.forEach(i=> html += itemRowHtml(i.name, true));
@@ -2518,8 +2711,23 @@ function renderSetup(){
 /* ===================== INIT ===================== */
 (async function init(){
   if(!APPS_SCRIPT_URL){ renderSetup(); return; }
+  const hadPending = hasPending();
   await loadData(true);
   render();
+  if(hadPending && hasLoadedOnce){
+    const ok = await saveData();
+    if(ok){ showToast("Recovered and saved entries from your last session"); render(); }
+  }
+  // Coming back to the app (switching from another app, unlocking the phone) pulls in
+  // what other devices logged. It is not a timer, and because loads merge, it can never
+  // overwrite anything on this device.
+  document.addEventListener("visibilitychange", async ()=>{
+    if(document.visibilityState!=="visible" || !hasLoadedOnce || isWriting) return;
+    const ok = await loadData(false);
+    const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if(ok && !typing && !document.querySelector(".overlay")) render();
+    if(hasPending()) saveData();
+  });
 })();
 </script>
 

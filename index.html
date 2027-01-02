@@ -128,6 +128,84 @@ label.field{display:block;margin-bottom:14px}label.field span{display:block;font
 .prepbadge{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .prepcards{display:grid;gap:10px}.prepcard{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:12px;color:var(--ink);text-align:left;cursor:pointer}.prepcard:active{background:var(--soft)}
 .prepnew{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;min-height:50px;background:#fff;border:1.5px dashed var(--ink);border-radius:18px;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+.prodbtn{position:relative}.incart{position:absolute;top:8px;right:8px;min-width:26px;height:26px;border-radius:13px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center;padding:0 7px}
+#cartbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:44;display:flex;gap:8px;max-width:640px;margin:0 auto;animation:pop .2s both}
+#cartbar .cb-go{flex:1;display:flex;align-items:center;gap:12px;min-height:64px;border:0;border-radius:22px;background:var(--ink);color:#fff;padding:10px 16px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#cartbar .cb-clear{width:52px;border:0;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center;font-size:20px}
+body[data-view=popup] main{padding-bottom:190px}
+.costick{position:sticky;bottom:-1px;background:#fff;padding:12px 0 calc(4px + env(safe-area-inset-bottom));margin-top:8px}
+.qname{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:2px}
+.ticket{background:#fff;border:2px dashed var(--ink);border-radius:18px;padding:16px;color:var(--ink)}
+.tk-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.tk-brand{letter-spacing:.04em}
+.tk-no{font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:6px}.ticket:not(.big) .tk-no{font-size:40px}
+.tk-name{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:2px;word-break:break-word}
+.tk-items{margin-top:12px;border-top:1.5px solid var(--ink);padding-top:10px;display:grid;gap:4px;font-size:17px}
+.tk-note{margin-top:10px;background:#FFF6D6;border-radius:10px;padding:6px 10px;font-weight:700}
+.tk-foot{display:flex;justify-content:space-between;margin-top:12px;border-top:1.5px solid var(--ink);padding-top:8px;font-size:15px}
+#tboard{position:fixed;inset:0;z-index:70;background:#F6F6F8;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 30px}
+.tb-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:20px}
+.tb-cols{display:grid;gap:22px}.tb-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tb-t{background:#fff;border-radius:22px;padding:10px}.tb-t.rdy .ticket{border-color:var(--grn);background:#F2FBF6}
+@media(min-width:900px){.tb-cols{grid-template-columns:1.6fr 1fr}}
+#printarea{display:none}
+@media print{ body.printing>*:not(#printarea){display:none!important} body.printing #printarea{display:block!important;width:72mm;margin:0} body.printing{padding:0!important;background:#fff}
+  #printarea .ticket{border:0;border-radius:0;padding:2mm 0} #printarea .tk-note{background:none;border:1px solid #000} .tk-cut{border-top:1px dashed #000;margin:4mm 0} @page{margin:3mm} }
+.posbox{display:grid;gap:14px}
+.opanel{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:14px;align-self:start}
+.op-head{display:flex;align-items:center;font-size:18px;margin-bottom:4px}
+.op-empty{padding:10px 0;margin:0}
+.op-total{border-top:1.5px solid var(--ink);margin-top:8px;padding-top:8px}.op-big{font-size:32px;letter-spacing:-.045em}
+.op-fields{display:grid;gap:8px;margin:6px 0 4px}@media(min-width:700px){.op-fields{grid-template-columns:1fr 1.3fr}}.op-fields input{min-height:46px}
+.op-pay{margin-top:10px}.op-pay button{min-height:40px;font-size:14px}
+.op-split{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.op-split input{min-height:44px;padding:0 10px}
+.op-cash{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin-top:10px;background:var(--soft);border-radius:18px;padding:10px 12px}
+.op-cash input{font-size:24px;font-weight:700;background:#fff;min-height:52px;margin-top:4px}
+.op-change{text-align:right;min-width:110px}.op-change b{display:block;font-size:34px;letter-spacing:-.05em;color:var(--grn);line-height:1.05}.op-change.short b{color:var(--red)}
+.op-done{min-height:56px;font-size:17px}
+.opanel .coline{padding:7px 0}
+@media(max-width:699px){ .prodgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} .prodbtn{flex-direction:column;align-items:flex-start;gap:6px;padding:10px;min-height:0} .prodbtn .sticker{width:34px;height:34px} .prodbtn .pname{font-size:13.5px;line-height:1.15} .prodbtn .pprice{font-size:12.5px;margin:2px 0 0} .incart{top:6px;right:6px} }
+@media(min-width:700px){ .posbox{grid-template-columns:minmax(0,1fr) 340px} .opanel{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto} .pos-prods .prodgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(min-width:1100px){ .posbox{grid-template-columns:minmax(0,1fr) 380px} .pos-prods .prodgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+body[data-view=popup] main{padding-bottom:130px}
+.pleft{display:block;font-size:12.5px;font-weight:800;margin-top:3px;color:var(--grn)}.pleft.low{color:var(--amb)}.prodbtn.soldout{opacity:.45}.prodbtn.soldout .pleft{color:var(--red)}
+.invtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.invtools .btn{flex:1 1 auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.chips button{flex:none;border:0;background:var(--soft);border-radius:18px;padding:8px 14px;font-weight:650;font-size:14px;cursor:pointer;color:var(--ink)}.chips button.on{background:var(--ink);color:#fff}
+.invgrid{display:grid;gap:8px}.invrow{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;color:var(--ink)}.invrow:active{background:var(--soft)}
+.invrow.low{border-color:var(--amb)}.invrow.neg .invq{color:var(--red)}.invq{font-size:18px;white-space:nowrap}.lowtag{color:var(--amb);font-weight:800}
+@media(min-width:700px){.invgrid{grid-template-columns:1fr 1fr}}
+.cntrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.cntrow input{width:110px;text-align:right}
+@media(max-width:699px){.qrow,.cntrow{flex-wrap:wrap}.qrow>.grow,.cntrow>.grow{flex:1 1 100%}.qrow .qin{flex:1}.cntrow input{flex:1}}
+.qrow{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.qrow .qin{width:76px;text-align:right;padding:0 8px;min-height:40px}.qrow .qu{width:30px}
+.booth .bklist{display:grid;gap:8px;margin-top:10px}.bkrow{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left;cursor:pointer;color:var(--ink)}
+.bkrow.low{border-color:var(--amb)}.bkrow.out{border-color:var(--red)}.bkrow.out .bkleft{color:var(--red)}.bkrow.low .bkleft{color:var(--amb)}
+.bkleft{font-size:22px;letter-spacing:-.03em;white-space:nowrap}.bkbar{display:block;height:6px;background:var(--soft);border-radius:3px;margin-top:6px;overflow:hidden}.bkbar i{display:block;height:100%;background:var(--ink)}
+.dayhead2{display:flex;align-items:center;margin:4px 0 6px}.dayhead2 #back-home svg{transform:rotate(180deg)}
+.dayev{font-size:30px;margin:0;letter-spacing:-.035em;line-height:1.05}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px}.keys button{background:var(--soft);border:0;border-radius:18px;padding:10px 12px;text-align:left;cursor:pointer;color:var(--ink)}
+.keys b{display:block;font-size:24px;letter-spacing:-.04em;line-height:1.1}.keys .kq{display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:700px){.keys{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tabs .dback svg{transform:rotate(180deg)}.tabs nav button{position:relative}.dbadge{position:absolute;top:4px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--yel);color:var(--ink);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+@media(min-width:1024px){ body.inday .tabs{display:block;left:260px} }
+@media(min-width:700px){ body.inday main{padding-bottom:140px} .opanel .op-foot{position:sticky;bottom:-14px;background:#fff;padding:6px 0 14px;margin-bottom:-14px;box-shadow:0 -10px 12px -10px rgba(0,0,0,.12)} .dayev{font-size:26px} .keys button{padding:8px 12px} .keys b{font-size:20px} }
+@media(max-width:699px){ .dayev{font-size:24px} .keys{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px} .keys button{padding:8px 8px;border-radius:14px} .keys b{font-size:16px;letter-spacing:-.02em} .keys .small{font-size:11px;line-height:1.2} .keys .kq{display:none} }
+.sellgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}.sellgrid .opanel{position:sticky;top:76px;margin-top:6px}
+.sellgrid .posbox{grid-template-columns:1fr}
+@media(min-width:700px) and (max-height:820px){ .opanel{padding:12px} .op-big{font-size:26px} .op-pay button{min-height:34px} .op-cash{padding:8px 10px;margin-top:8px} .op-cash input{min-height:44px;font-size:20px} .op-change b{font-size:28px} .op-done{min-height:48px} .opanel .coline{padding:5px 0} .op-fields input{min-height:40px} }
+@media(min-width:1100px){.sellgrid{grid-template-columns:minmax(0,1fr) 380px}}
+.coline{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cosum{margin-top:14px;display:grid;gap:6px}.cosum .row{align-items:center}
+.givenbox{margin-top:14px;background:var(--soft);border-radius:20px;padding:14px}.givenbox input{font-size:26px;font-weight:700;background:#fff;min-height:56px}
+.changeout{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px}.changeout b{font-size:40px;letter-spacing:-.05em;color:var(--grn)}.changeout.short b{color:var(--red)}
+.splitbox{margin-top:10px}.btn[disabled]{opacity:.35;pointer-events:none}
+.qtabs{margin-bottom:10px;overflow-x:auto}.qtabs button{white-space:nowrap;padding:0 10px}.qn{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--yel);color:var(--ink);font-size:12px;font-weight:800;margin-left:4px}
+.qlist{display:grid;gap:10px}.qcard{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px}.qcard.q-waiting{border-color:var(--ink)}.qcard.q-ready{border-color:var(--grn);background:#F2FBF6}.qcard.q-void{opacity:.6}
+.qno{font-size:24px;font-weight:800;letter-spacing:-.04em;min-width:46px}.qnote{display:inline-block;margin-top:6px;background:#FFF6D6;border-radius:10px;padding:4px 10px;font-size:14px;font-weight:600}
+.since.late{color:var(--red);font-weight:700}
+.list .item.on{background:var(--ink);color:#fff}
+.drawer .drdiff{margin:10px 0 0;font-weight:800;font-size:18px}.drdiff.ok{color:var(--grn)}.drdiff.over{color:var(--amb)}.drdiff.short{color:var(--red)}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rgrid>div{background:var(--soft);border-radius:18px;padding:12px 14px}.rgrid b{display:block;font-size:24px;letter-spacing:-.04em}
+.hours{display:grid;gap:6px}.hr{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center}.hr .bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.hr .bar i{display:block;height:100%;background:var(--ink);border-radius:6px}
+@media(min-width:1024px){#cartbar{left:300px;right:auto;bottom:24px;width:460px;margin:0}body[data-view=popup] main{padding-bottom:120px}}
 .menugrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px}
 .menugrid button{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;cursor:pointer;color:var(--ink);padding:4px 0;animation:pop .28s both}
 .mtile{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;font-size:27px;box-shadow:0 2px 8px rgba(0,0,0,.07)}.menugrid button:active .mtile{transform:scale(.94)}
@@ -711,12 +789,13 @@ function applyCostingMigration(){
 }
 let syncStatus = { state:"idle", lastSavedAt:null, lastError:null, lastLoadedAt:null };
 
-const APP_BUILD = "v1.6 wide screens · merge-save";   // shown next to the save status so each device can be checked
+const APP_BUILD = "v2.2 order panel fix · pop-up tabs · inventory · POS";   // shown next to the save status so each device can be checked
 function updateSyncBadge(){
   const el = document.getElementById("sync-badge");
   if(!el) return;
   el.setAttribute("data-build", APP_BUILD);
   if(syncStatus.state==="saving"){ el.textContent="Saving…"; el.style.color="#63636D"; }
+  else if(syncStatus.state==="offline"){ el.textContent="No internet · kept on this phone"; el.style.color="#A35A00"; }
   else if(syncStatus.state==="error"){ el.textContent="Not saved · tap to retry"; el.style.color="#CF2A1E"; }
   else if(syncStatus.lastSavedAt){ el.textContent="Saved "+timeAgo(syncStatus.lastSavedAt); el.style.color="#08794A"; }
   else { el.textContent="Not yet saved"; el.style.color="#63636D"; }
@@ -875,7 +954,12 @@ function mergeAll(base, local, server){
   const mergeDay = (b,l,sv,p) => mergeRecord(b,l,sv,{
     entries:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/entries:",T),
     allocations:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/allocations:",T),
-    expenses:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/expenses:",T)
+    expenses:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/expenses:",T),
+    orders:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/orders:",T),
+    voids:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/voids:",T),
+    cashMoves:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/cashMoves:",T),
+    returns:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/returns:",T),
+    waste:(x,y,z)=>mergeList(x,y,z,byId,null,p+"/waste:",T)
   });
   const mergeEvent = (b,l,sv,p) => mergeRecord(b,l,sv,{ days:(x,y,z)=>mergeList(x,y,z,byId,mergeDay,p+"/days:",T) });
   const out={};
@@ -905,6 +989,20 @@ async function postServer(body){
 }
 // Unsaved work survives a refresh, a closed tab or a failed save.
 function savePending(){ try{ localStorage.setItem(PENDING_KEY, JSON.stringify({at:Date.now(), base:syncBase, local:pickData(state)})); }catch(e){} }
+// A copy of the last data the Sheet confirmed, so the app still opens with no internet
+// (basements, malls). Sales made then are kept on the phone and merged in once it is back online.
+const OFFLINE_KEY = "beefx-offline-v1";
+let offlineMode = false;
+function keepOffline(){ try{ if(syncBase) localStorage.setItem(OFFLINE_KEY, JSON.stringify({at:Date.now(), base:syncBase})); }catch(e){} }
+function startOffline(){
+  let snap=null; try{ snap=JSON.parse(localStorage.getItem(OFFLINE_KEY)||'null'); }catch(e){}
+  const pending=readPending(), base=(pending&&pending.base)||(snap&&snap.base);
+  if(!base) return false;
+  syncBase = normalizeServer(base);
+  applyData(pending&&pending.local ? mergeAll(syncBase, normalizeServer(pending.local), syncBase) : syncBase);
+  offlineMode = true; syncStatus.state="offline"; updateSyncBadge();
+  return true;
+}
 function clearPending(){ try{ localStorage.removeItem(PENDING_KEY); }catch(e){} }
 function readPending(){ try{ const t=localStorage.getItem(PENDING_KEY); return t ? JSON.parse(t) : null; }catch(e){ return null; } }
 function hasPending(){ return !!readPending(); }
@@ -928,6 +1026,7 @@ async function loadData(isInitial){
       lastLoadedCounts = dataCounts(server);
       syncStatus.lastLoadedAt = Date.now();
       if(!same(pickData(state), server)) savePending();
+      keepOffline();
       return true;
     }
     console.log("[BeefX DEBUG] loadData received popupEvents count:", (p.popupEvents||[]).length,
@@ -966,7 +1065,7 @@ async function loadData(isInitial){
       applyData(mergeAll(pending.base || syncBase, normalizeServer(pending.local), syncBase));
     }
     applyCostingMigration();
-    hasLoadedOnce = true;
+    hasLoadedOnce = true; offlineMode = false; keepOffline();
     return true;
   }catch(e){
     // A failed read must never reset state — that is what caused the earlier data-loss
@@ -985,6 +1084,7 @@ async function doSave(opts){
   const force = !!(opts && opts.force);
   if(!hasLoadedOnce && !force){
     savePending();
+    if(offlineMode){ syncStatus.state="offline"; updateSyncBadge(); return false; }
     syncStatus.state="error"; syncStatus.lastError="not loaded"; updateSyncBadge();
     showToast("Not saved yet — kept on this phone. Tap Refresh to connect, then it will save.");
     return false;
@@ -1028,7 +1128,7 @@ async function doSave(opts){
     // device count as changes and everything new on the Sheet is taken in)
     const landed = same(after, body);
     applyData(mergeAll(force ? body : syncBase, pickData(state), after));
-    syncBase = after;
+    syncBase = after; keepOffline();
     lastLoadedCounts = dataCounts(after);
     if(!landed){
       // The Sheet didn't end up holding what was sent (a cell over the limit, or a script that
@@ -1066,13 +1166,19 @@ function scheduleSaveCheck(){
     try{
       const server = await fetchServer();
       if(!same(mergeAll(syncBase, pickData(state), server), server)) saveData();
-      else { syncBase = server; clearPending(); }
+      else { syncBase = server; clearPending(); keepOffline(); }
     }catch(e){}
   }, 4000);
 }
 async function retrySave(){
-  showToast("Retrying save...");
-  await saveData();
+  if(!hasLoadedOnce){
+    showToast("Connecting…");
+    const ok = await loadData(true);
+    if(!ok){ showToast("Still no internet. Everything is safe on this phone."); return; }
+    render();
+  } else showToast("Retrying save...");
+  const saved = await saveData();
+  if(saved && offlineMode===false) updateSyncBadge();
 }
 // Automatic background polling has been removed entirely. It was periodically re-fetching
 // from Google Sheets and could load a slightly-behind snapshot, silently overwriting
@@ -1203,8 +1309,9 @@ function currentStock(name){
   // patty/ingredient once for being brought and again for being sold.
   state.popupEvents.forEach(ev=>ev.days.forEach(d=>{
     (d.allocations||[]).forEach(a=>{
-      if(a.item===name) stock -= Number(a.qty)||0;
+      if(realItem(a.item)===name) stock -= Number(a.qty)||0;
     });
+    (d.returns||[]).forEach(a=>{ if(realItem(a.item)===name) stock += Number(a.qty)||0; });  // leftovers sent home at close
   }));
   // Home delivery orders cook directly from home stock — no "brought to venue" step
   // exists for these, so they deduct straight from main inventory when logged. Historical
@@ -1235,7 +1342,7 @@ function currentStock(name){
   [].concat(state.sauceLog||[], state.batchLog||[]).forEach(b=>{
     if(!b.used) return;
     b.used.forEach(u=>{ if(u.item===name) stock -= Number(u.qty)||0; });
-    if(b.stockItem===name) stock += Number(b.made)||0;
+    if(realItem(b.stockItem)===name) stock += Number(b.made)||0;
   });
   stock += itemManualAdjustment(name);
   return stock;
@@ -1246,14 +1353,14 @@ function currentStock(name){
 // still costs burgers from raw Ground Beef + Bacon Bits) — this mapping only exists so that
 // allocating a finished patty to a pop-up day can show it actually being sold down.
 const PATTY_FOR_PRODUCT = {
-  "BxBacon QTR": "BeefX Bacon Patties (Siga)",
-  "BxLongganisa QTR": "BeefX Longganisa Patties (Bongga)",
-  "Combo Siga": "BeefX Bacon Patties (Siga)",
-  "Combo Bongga": "BeefX Longganisa Patties (Bongga)",
-  "BURGER STEAK (BACON)": "BeefX Bacon Patties (Siga)",
-  "BURGER STEAK (BONGGA)": "BeefX Longganisa Patties (Bongga)",
-  "Animal Style Poutine (BACON)": "BeefX Bacon Patties (Siga)",
-  "Animal Style Poutine (BONGGA)": "BeefX Longganisa Patties (Bongga)",
+  "BxBacon QTR": "BeefX Bacon Patties",
+  "BxLongganisa QTR": "BeefX Longganisa Patties",
+  "Combo Siga": "BeefX Bacon Patties",
+  "Combo Bongga": "BeefX Longganisa Patties",
+  "BURGER STEAK (BACON)": "BeefX Bacon Patties",
+  "BURGER STEAK (BONGGA)": "BeefX Longganisa Patties",
+  "Animal Style Poutine (BACON)": "BeefX Bacon Patties",
+  "Animal Style Poutine (BONGGA)": "BeefX Longganisa Patties",
   "BxSisig QTR": "BeefX Sisig Patties",
   "Combo Sisig": "BeefX Sisig Patties"
 };
@@ -1320,7 +1427,14 @@ function renderHeader(){
   document.getElementById("manual-refresh-btn").addEventListener("click", manualRefresh);
   const own=navOwner(state.view);
   const t=document.getElementById("tabs");
-  t.innerHTML = `<div><nav aria-label="Main">${NAV.map(n=>{ const on=own===n[0]; return `<button data-nav="${n[0]}" class="${on?'on':''}" ${on?'aria-current="page"':`aria-label="${n[1]}"`}>${ic(n[2])}${on?n[1]:''}</button>`; }).join("")}</nav><button class="add" id="add-btn" aria-label="Add a transaction">${ic('plus')}</button></div>`;
+  const inDay = state.view==="popup" && state.currentEventId && getEvent(state.currentEventId);
+  document.body.classList.toggle("inday", !!inDay);
+  if(inDay){
+    const d=getDay(getEvent(state.currentEventId), state.currentDayId) || getEvent(state.currentEventId).days.slice(-1)[0], bd=d?dayBadges(d):{}, cur=state.dayTab||'sell';
+    t.innerHTML = `<div><nav aria-label="Pop-up day"><button data-dayback aria-label="All pop-ups" class="dback">${ic('chev')}</button>${DAY_TABS.map(([k,l,i])=>{ const on=cur===k; return `<button data-daytab="${k}" class="${on?'on':''}" ${on?'aria-current="page"':`aria-label="${l}"`}>${ic(i)}${on?l:''}${bd[k]?`<span class="dbadge">${bd[k]}</span>`:''}</button>`; }).join("")}</nav><button class="add" id="add-btn" aria-label="Add a transaction">${ic('plus')}</button></div>`;
+    t.querySelectorAll('[data-daytab]').forEach(b=>b.onclick=()=>{ state.dayTab=b.dataset.daytab; render(); scrollTo(0,0); });
+    t.querySelector('[data-dayback]').onclick=()=>{ state.currentEventId=null; render(); scrollTo(0,0); };
+  } else t.innerHTML = `<div><nav aria-label="Main">${NAV.map(n=>{ const on=own===n[0]; return `<button data-nav="${n[0]}" class="${on?'on':''}" ${on?'aria-current="page"':`aria-label="${n[1]}"`}>${ic(n[2])}${on?n[1]:''}</button>`; }).join("")}</nav><button class="add" id="add-btn" aria-label="Add a transaction">${ic('plus')}</button></div>`;
   const sd=document.getElementById("side");
   if(sd){
     const item=(v,l,i,c)=>`<button data-side="${v}" class="${(state.view===v||(v==='popup'&&state.view==='popup'))?'on':''}"><span class="sti" ${c?`style="background:${c};color:${onColor(c)}"`:''}>${ic(i)}</span><span class="grow">${l}</span></button>`;
@@ -1343,7 +1457,7 @@ const WIDE_SPLIT = ["popup","inventory","homedelivery","equipment","purchasing",
 function render(){
   renderView();
   const main=document.getElementById("main");
-  document.body.dataset.view = state.view;
+  document.body.dataset.view = state.view; posCartBar(); if(BOARD) drawBoard();
   if(WIDE_SPLIT.includes(state.view)) autoCols(main);
 }
 // On a wide screen (iPad landscape, laptop, desktop), long pages are laid out in two columns:
@@ -1352,21 +1466,22 @@ function render(){
 function autoCols(main){
   if(!matchMedia('(min-width:1100px)').matches) return;
   const kids=[...main.children].filter(el=>el.tagName!=='INPUT' || el.type!=='file'); if(kids.length<4) return;
-  const starts=el=>el.matches('h2,.sectitle,.dayhead,.cattitle,.card,.prepsec,.stat-row');
+  const starts=el=>el.matches('h2,.sectitle,.dayhead,.cattitle,.card,.prepsec,.stat-row,.colbreak');
   const lead=[]; let i=0;
-  let cards=0; while(i<kids.length && !kids[i].matches('h2,.sectitle,.dayhead,.cattitle,.prepsec') && !(kids[i].matches('.card') && (cards++>=1 || kids[i].offsetHeight>220))) { lead.push(kids[i]); i++; }
+  let cards=0; while(i<kids.length && !kids[i].matches('h2,.sectitle,.dayhead,.cattitle,.prepsec,.colbreak') && !(kids[i].matches('.card') && (cards++>=1 || kids[i].offsetHeight>220))) { lead.push(kids[i]); i++; }
   // a page of cards with no headings: keep the first card on top, split the rest
   if(i>=kids.length){ lead.length=0; i=0; while(i<kids.length && !kids[i].matches('.card')){ lead.push(kids[i]); i++; } if(i<kids.length){ lead.push(kids[i]); i++; } }
   const groups=[]; for(; i<kids.length; i++){ const el=kids[i]; if(!groups.length || starts(el) && !(groups[groups.length-1].length===1 && groups[groups.length-1][0].matches('h2,.sectitle,.dayhead,.cattitle'))) groups.push([el]); else groups[groups.length-1].push(el); }
   if(groups.length<2) return;
   const hs=groups.map(g=>g.reduce((s,el)=>s+el.offsetHeight+16,0)), T=hs.reduce((a,b)=>a+b,0);
   let acc=0, cut=1, best=Infinity; hs.forEach((h,k)=>{ acc+=h; const d=Math.abs(acc-T/2); if(k<hs.length-1 && d<best){ best=d; cut=k+1; } });
+  const forced=groups.findIndex(g=>g[0].classList && g[0].classList.contains('colbreak')); if(forced>0) cut=forced;
   const wrap=document.createElement('div'); wrap.className='wcols'; const a=document.createElement('div'), b=document.createElement('div'); a.className=b.className='wcol';
   groups.forEach((g,k)=>g.forEach(el=>(k<cut?a:b).appendChild(el)));
   wrap.append(a,b); main.appendChild(wrap);
 }
-let wasWide = matchMedia('(min-width:1100px)').matches;
-addEventListener('resize', ()=>{ const w=matchMedia('(min-width:1100px)').matches; if(w!==wasWide){ wasWide=w; if(typeof hasLoadedOnce==='undefined' || hasLoadedOnce) render(); } });
+let wasWide = matchMedia('(min-width:1100px)').matches, wasSide = innerWidth>=700;
+addEventListener('resize', ()=>{ const w=matchMedia('(min-width:1100px)').matches, sd=innerWidth>=700; if(sd!==wasSide && state.view==='popup'){ wasSide=sd; wasWide=w; render(); return; } if(w!==wasWide){ wasWide=w; if(typeof hasLoadedOnce==='undefined' || hasLoadedOnce) render(); } });
 function renderView(){
   const sp=document.getElementById('splash'); if(sp&&!sp.classList.contains('off')){ sp.classList.add('off'); setTimeout(()=>sp.remove(),400); }
   renderHeader();
@@ -1603,91 +1718,6 @@ function resetCostingEdits(){
 }
 
 /* ===================== INVENTORY TAB ===================== */
-function renderInventory(main){
-  const reorders = reorderList();
-  let html="";
-  if(reorders.length>0){
-    html += `<div class="alert-banner"><p>${reorders.length} item${reorders.length===1?"":"s"} need reordering</p>
-      <div class="items">${reorders.map(i=>escapeHtml(i.name)).join(", ")}</div></div>`;
-  }
-  html += `<div class="pagetop"><h1>Stock</h1></div><p class="eyebrow" style="margin-top:16px">Prep</p><div class="prepduo">${prepBubbles()}</div>`;
-  html += `<div class="card"><h2 style="margin:0 0 10px;font-size:18px;font-weight:750;font-stretch:90%;line-height:1.15;">Add a new inventory item</h2>
-    <p class="helptext">For packaging and supplies not in Costing — tissue, sporks, plastic gloves, etc.</p>
-    <label class="field"><span>Item name</span><input type="text" id="new-item-name" placeholder="e.g. Sporks"></label>
-    <label class="field"><span>Price (₱)</span><input type="number" id="new-item-price" placeholder="e.g. 120"></label>
-    <label class="field"><span>Package amount</span><input type="number" id="new-item-amt" placeholder="e.g. 150"></label>
-    <label class="field" style="margin-bottom:0;"><span>Unit</span>
-      <select id="new-item-unit">
-        <option value="pcs">pcs</option><option value="g">g</option><option value="kg">kg</option>
-        <option value="L">L</option><option value="mL">mL</option><option value="pack">pack</option>
-        <option value="__custom__">Custom...</option>
-      </select>
-    </label>
-    <label class="field" id="new-item-unit-custom-wrap" style="display:none;"><span>Custom unit</span><input type="text" id="new-item-unit-custom" placeholder="e.g. box"></label>
-    <button class="btn primary full" id="new-item-submit" style="margin-top:10px;">Add item</button>
-  </div>`;
-
-  html += `<div class="cattitle">Costing ingredients</div>`;
-  ITEM_DEFS.filter(i=>!isArchived(i.name)).forEach(i=> html += itemRowHtml(i.name));
-  const activeCustom = customOnly().filter(i=>!isArchived(i.name));
-  if(activeCustom.length>0){
-    html += `<div class="cattitle">Custom items</div>`;
-    activeCustom.forEach(i=> html += itemRowHtml(i.name, true));
-  }
-  const archivedItems = getAllItems().filter(i=>isArchived(i.name));
-  if(archivedItems.length>0){
-    html += `<div class="cattitle" style="background:#888;">Archived (no longer used)</div>
-    <p class="helptext">Hidden from active lists and dropdowns, but history stays intact. Un-archive anytime.</p>`;
-    archivedItems.forEach(i=>{
-      html += `<div class="item-row" data-archived-item="${escapeHtml(i.name)}" style="opacity:.65;">
-        <div class="top"><div><div class="iname">${escapeHtml(i.name)}</div></div>
-        <button class="btn small" data-unarchive="${escapeHtml(i.name)}">Un-archive</button></div>
-      </div>`;
-    });
-  }
-  main.innerHTML = html;
-
-  main.querySelectorAll("[data-goto]").forEach(x=>x.addEventListener("click", ()=>{ state.view=x.dataset.goto; render(); scrollTo(0,0); }));
-  document.getElementById("new-item-unit").addEventListener("change", e=>{
-    document.getElementById("new-item-unit-custom-wrap").style.display = e.target.value==="__custom__" ? "" : "none";
-  });
-  document.getElementById("new-item-submit").addEventListener("click", async ()=>{
-    const name = document.getElementById("new-item-name").value.trim();
-    if(!name){ showToast("Add an item name first"); return; }
-    if(getAllItems().find(i=>i.name===name)){ showToast("An item with that name already exists"); return; }
-    const unitSel = document.getElementById("new-item-unit").value;
-    const unit = unitSel==="__custom__" ? (document.getElementById("new-item-unit-custom").value.trim()||"pcs") : unitSel;
-    state.customItems.push({
-      name, price: parseFloat(document.getElementById("new-item-price").value)||0,
-      amt: parseFloat(document.getElementById("new-item-amt").value)||1, unit
-    });
-    await saveData(); showToast("Added "+name); render();
-  });
-  main.querySelectorAll(".item-row").forEach(row=>{
-    if(row.hasAttribute("data-archived-item")) return; // archived rows only un-archive, no edit sheet
-    row.addEventListener("click", (e)=>{
-      if(e.target.closest(".li-del")) return;
-      showEditItemSheet(row.getAttribute("data-item"));
-    });
-  });
-  main.querySelectorAll("[data-unarchive]").forEach(b=>{
-    b.addEventListener("click", async (e)=>{
-      e.stopPropagation();
-      const name = b.getAttribute("data-unarchive");
-      delete state.itemArchived[name];
-      await saveData(); render(); showToast("Un-archived "+name);
-    });
-  });
-  main.querySelectorAll(".li-del[data-custom]").forEach(b=>{
-    b.addEventListener("click", async (e)=>{
-      e.stopPropagation();
-      const name = b.getAttribute("data-custom");
-      state.customItems = state.customItems.filter(i=>i.name!==name);
-      delete state.itemOverrides[name];
-      await saveData(); render(); showToast("Removed "+name);
-    });
-  });
-}
 function itemRowHtml(name, deletable){
   const stock = currentStock(name);
   const th = itemThreshold(name);
@@ -1887,11 +1917,11 @@ function dayTotals(day){
   let revenue=0,count=0,foodCost=0;
   const byProduct={}, revenueByProduct={}, byPayment={Cash:0,GCash:0,GoTyme:0};
   day.entries.forEach(en=>{
-    const q=en.qty||1, price=lineUnitPrice(en)*q, cost=lineUnitCost(en)*q;
+    const q=en.qty||1, price=lineNet(en), cost=lineUnitCost(en)*q;
     revenue+=price; count+=q; foodCost+=cost;
     byProduct[en.product]=(byProduct[en.product]||0)+q;
     revenueByProduct[en.product]=(revenueByProduct[en.product]||0)+price;
-    byPayment[en.payment]=(byPayment[en.payment]||0)+price;
+    Object.entries(linePays(en)).forEach(([p,v])=>byPayment[p]=(byPayment[p]||0)+(Number(v)||0));
   });
   const rent = Number(day.rent)||0;
   const laborCost = Number(day.laborCost)||0;
@@ -2003,208 +2033,112 @@ function editEventSheet(id){
     closeSheet(); await saveData(); showToast(moved?`Saved · ${moved} record${moved===1?'':'s'} moved to the new date`:'Pop-up updated'); render();
   };
 }
+// The pop-up day is split into four tabs on the bottom bar. Today's key numbers and the day
+// switcher stay at the top of every tab.
+const DAY_TABS=[['sell','Sell','tentnav'],['stock','Stock','stock'],['cash','Cash','coins'],['numbers','Numbers','chart']];
+function dayBadges(day){
+  const waiting=(day.orders||[]).filter(o=>o.status==='waiting'||o.status==='ready').length;
+  const low=day.kitClosed?0:dayKit(day).filter(k=>k.brought>0 && k.left/k.brought<=0.2).length;
+  return {sell:waiting, stock:low};
+}
 function renderPopupEvent(main){
   const ev=getEvent(state.currentEventId);
   if(!ev){ state.currentEventId=null; return renderPopupHome(main); }
   let day=getDay(ev,state.currentDayId);
   if(!day){ day=ev.days[ev.days.length-1]; state.currentDayId=day.id; }
-  const dt=dayTotals(day), et=eventTotals(ev);
-  const products = sellableProducts();
-
-  let html = `<button class="backbtn" id="back-home">&larr; all pop-ups</button>`;
-  html += `<div class="card" style="padding:11px 13px;"><p style="font-weight:800;font-size:14px;margin:0 0 2px;">${escapeHtml(ev.name)}</p>
-    <p style="font-size:11px;color:#888;margin:0;">${escapeHtml(ev.dates||"")} · event total ${money(et.revenue)}</p>
-    <button class="btn small" id="edit-event" style="margin-top:8px">${ic('edit')} Edit pop-up details</button></div>`;
-  html += `<div class="daytabs" id="daytabs">`;
-  ev.days.forEach(d=>html+=`<button data-day="${d.id}" class="${d.id===day.id?'active':''}">${escapeHtml(d.label)}</button>`);
-  html += `<button class="addday" id="add-day">+ add day</button></div>`;
-
-  html += `<div class="card"><h2 style="margin:0 0 8px;font-size:18px;font-weight:750;font-stretch:90%;line-height:1.15;">Budget vs Actual (whole event)</h2>
-    <div style="display:flex;gap:8px;margin-bottom:8px;">
-      <div style="flex:1;"><span style="font-size:10.5px;color:#888;">Budgeted rent</span><input type="number" id="budget-rent" value="${(ev.budget&&ev.budget.rent)||''}" placeholder="₱"></div>
-      <div style="flex:1;"><span style="font-size:10.5px;color:#888;">Budgeted labor</span><input type="number" id="budget-labor" value="${(ev.budget&&ev.budget.labor)||''}" placeholder="₱"></div>
-      <div style="flex:1;"><span style="font-size:10.5px;color:#888;">Budgeted ingredients</span><input type="number" id="budget-ingredients" value="${(ev.budget&&ev.budget.ingredients)||''}" placeholder="₱"></div>
+  const tab=state.dayTab||'sell';
+  const dt=dayTotals(day), et=eventTotals(ev), evId=ev.id, dayId=day.id, D=()=>liveDay(evId,dayId), E=()=>getEvent(evId);
+  const orders=(day.orders||[]).filter(o=>o.status!=='void').length + (day.entries||[]).filter(e=>!e.orderId).length;
+  const waiting=(day.orders||[]).filter(o=>o.status==='waiting').length, ready=(day.orders||[]).filter(o=>o.status==='ready').length;
+  const patties=day.kitClosed?[]:dayKit(day).filter(k=>isPattyItem(k.item)), dc=drawerCalc(day);
+  let html=`<div class="dayhead2"><button class="link" id="back-home">${ic('chev')} Pop-ups</button><span class="grow"></span><button class="link" id="edit-event">${ic('edit')} Edit</button></div>
+    <h1 class="dayev">${escapeHtml(ev.name)}</h1><p class="small mute" style="margin:2px 0 10px">${escapeHtml(ev.dates||'')}${ev.dates?' · ':''}event total ${money(et.revenue)}</p>
+    <div class="daytabs" id="daytabs">${ev.days.map(d=>`<button data-day="${d.id}" class="${d.id===day.id?'active':''}">${escapeHtml(d.label)}</button>`).join('')}<button class="addday" id="add-day">+ add day</button></div>
+    <div class="keys">
+      <button data-go="numbers"><span class="small">Sales today</span><b class="num">${money(dt.revenue)}</b></button>
+      <button data-go="sell"><span class="small">Orders</span><b class="num">${orders}</b>${waiting||ready?`<span class="small kq">${waiting} waiting · ${ready} ready</span>`:''}</button>
+      ${patties.length?`<button data-go="stock"><span class="small">Patties left</span><b class="num">${patties.reduce((s2,k)=>s2+Math.max(0,k.left),0)}</b><span class="small kq">${patties.map(k=>`${escapeHtml(k.item.replace(/^BeefX\s*/,'').replace(/\s*Patties?$/,''))} ${Math.max(0,k.left)}`).join(' · ')}</span></button>`
+        :`<button data-go="stock"><span class="small">Items sold</span><b class="num">${dt.count}</b></button>`}
+      <button data-go="cash"><span class="small">${dc.started?'Cash in drawer':'Cash sales'}</span><b class="num">${money(dc.started?dc.expected:dc.cashSales)}</b></button>
+    </div>`;
+  if(tab==='sell'){
+    const side = innerWidth>=700;
+    html+=`<section class="posbox"><div class="pos-prods"><h2 class="sectitle">Tap to add to the order</h2><div class="prodgrid">${sellableProducts().map(p=>`<button class="prodbtn" data-prod="${escapeHtml(p)}">${PRODUCT_STICKER[p]?`<img class="sticker" src="${STICKERS[PRODUCT_STICKER[p]]}" alt="">`:""}<span><span class="pname">${escapeHtml(productLabel(p))}</span><p class="pprice">${money(sellPrice(p))}</p></span></button>`).join('')}</div></div>${side?'':'<aside class="opanel" id="opanel"></aside>'}</section>`;
+    html+=queueHTML(day);
+    if(side) html=`<div class="sellgrid"><div class="sellmain">${html}</div><aside class="opanel" id="opanel"></aside></div>`;
+  } else if(tab==='stock'){
+    html+=boothHTML(day);
+    html+=`<p class="small mute" style="margin-top:12px">Packing changes come out of, or go back to, the <button class="link" data-goto="inventory">commissary</button>. What each menu item uses is set in <button class="link" id="open-booth">booth recipes</button>.</p>`;
+  } else if(tab==='cash'){
+    html+=drawerHTML(day);
+    html+=`<div class="card"><h2 style="margin:0 0 10px;font-size:18px">Spent today</h2>
+      <div class="row" style="gap:8px"><input type="text" id="exp-desc" placeholder="What for (ice, toll, lunch)" style="flex:2"><input type="text" inputmode="decimal" id="exp-amount" placeholder="₱" style="flex:1"></div>
+      <div class="row" style="gap:8px;margin-top:8px"><select id="exp-category" style="flex:1"><option value="Operations">Business</option><option value="Personal">Personal</option></select>
+        ${mAccounts().length?`<select id="exp-paidfrom" style="flex:1">${mAccounts().map(a=>`<option value="${a.id}" ${a.group==='cash'?'selected':''}>${escapeHtml(a.name)}</option>`).join("")}</select>`:''}
+        <button class="btn go" id="exp-add">Add</button></div>
+      ${(day.expenses||[]).length?`<div class="list" style="margin-top:10px">${day.expenses.slice().reverse().map(x=>`<div class="item"><span class="grow">${escapeHtml(x.description)}<span class="small mute" style="display:block">${x.category==="Personal"?'Personal · not counted in profit':'Business'}</span></span><b class="num">${money(x.amount)}</b><button class="round soft" data-exp="${x.id}" aria-label="Remove">${ic('x')}</button></div>`).join('')}</div>`:''}
     </div>
-    <button class="btn small" id="budget-save">Save budget</button>
-    ${ev.budget?`<div class="tablewrap" style="margin-top:10px;"><table>
-      <tr><th></th><th style="text-align:right;">Budget</th><th style="text-align:right;">Actual</th><th style="text-align:right;">Variance</th></tr>
-      <tr><td>Rent</td><td class="num">${money(ev.budget.rent||0)}</td><td class="num">${money(et.rentTotal)}</td><td class="num" style="color:${et.rentTotal<=(ev.budget.rent||0)?'var(--grn)':'var(--red)'};">${money((ev.budget.rent||0)-et.rentTotal)}</td></tr>
-      <tr><td>Labor</td><td class="num">${money(ev.budget.labor||0)}</td><td class="num">${money(et.laborTotal)}</td><td class="num" style="color:${et.laborTotal<=(ev.budget.labor||0)?'var(--grn)':'var(--red)'};">${money((ev.budget.labor||0)-et.laborTotal)}</td></tr>
-      <tr><td>Ingredients</td><td class="num">${money(ev.budget.ingredients||0)}</td><td class="num">${money(et.foodCost)}</td><td class="num" style="color:${et.foodCost<=(ev.budget.ingredients||0)?'var(--grn)':'var(--red)'};">${money((ev.budget.ingredients||0)-et.foodCost)}</td></tr>
-    </table></div>`:`<p class="helptext" style="margin-top:8px;">Set a budget above to track actual spend against your plan for this event.</p>`}
-  </div>`;
-
-  html += `<div class="stat-row"><div class="stat"><p class="n">${money(dt.revenue)}</p><p class="l">Today's revenue</p></div>
-    <div class="stat"><p class="n">${dt.count}</p><p class="l">Items sold today</p></div></div>`;
-
-  html += `<h2 class="sectitle">Stock brought today</h2>
-  <div class="card">
-    <p class="helptext">Log what you physically loaded and brought to the venue this morning — this is what leaves your main Inventory. Sales below don't deduct home stock again; they just show how much of what you brought is left at the booth.</p>
-    <div style="display:flex;gap:8px;margin-bottom:8px;">
-      <select id="alloc-item" style="flex:2;">${activeItems().map(i=>`<option value="${escapeHtml(i.name)}">${escapeHtml(i.name)}</option>`).join("")}</select>
-      <input type="number" id="alloc-qty" placeholder="qty" style="flex:1;">
-      <button class="btn primary small" id="alloc-add">Add</button>
-    </div>
-  </div>`;
-  if((day.allocations||[]).length>0){
-    html += `<div class="card tablewrap"><table><tr><th>Item brought</th><th style="text-align:right;">Brought</th><th style="text-align:right;">Sold</th><th style="text-align:right;">Left at booth</th><th></th></tr>`;
-    const seen = [...new Set((day.allocations||[]).map(a=>a.item))];
-    seen.forEach(itemName=>{
-      const brought = dayAllocatedQty(day,itemName);
-      const sold = daySoldQty(day,itemName);
-      const left = brought - sold;
-      const cfg = itemCfg(itemName);
-      html += `<tr><td>${escapeHtml(itemName)}</td><td class="num">${fmt(brought,cfg.unit)}</td><td class="num">${fmt(sold,cfg.unit)}</td>
-        <td class="num" style="color:${left<0?'var(--red)':'var(--grn)'};">${fmt(left,cfg.unit)}</td>
-        <td><button class="li-del" data-allocitem="${escapeHtml(itemName)}">&times;</button></td></tr>`;
-    });
-    html += `</table></div>`;
-  }
-
-  html += `<h2 class="sectitle">Tap to log a sale</h2><div class="prodgrid">`;
-  products.forEach(p=>{
-    html += `<button class="prodbtn" data-prod="${escapeHtml(p)}">${PRODUCT_STICKER[p]?`<img class="sticker" src="${STICKERS[PRODUCT_STICKER[p]]}" alt="">`:""}<span><span class="pname">${escapeHtml(productLabel(p))}</span><p class="pprice">${money(sellPrice(p))}</p></span></button>`;
-  });
-  html += `</div>`;
-
-  // Live, uncapped item-sold summary — aggregated per product, recalculated fresh on every
-  // render (i.e. immediately after every sale), so this never needs a manual data pull again.
-  if(dt.count>0){
-    html += `<h2 class="sectitle">Items sold today (live)</h2><div class="card tablewrap"><table>
-      <tr><th>Product</th><th style="text-align:right;">Qty</th><th style="text-align:right;">Revenue</th></tr>`;
-    Object.entries(dt.byProduct).sort((a,b)=>b[1]-a[1]).forEach(([prod,qty])=>{
-      html += `<tr><td>${escapeHtml(productLabel(prod))}</td><td class="num">${qty}</td><td class="num">${money(dt.revenueByProduct[prod]||0)}</td></tr>`;
-    });
-    html += `<tr><td style="font-weight:800;">Total</td><td class="num" style="font-weight:800;">${dt.count}</td><td class="num" style="font-weight:800;">${money(dt.revenue)}</td></tr>
-    </table></div>`;
-  }
-
-  html += `<h2 class="sectitle">Today's profitability</h2><div class="card">
-    <label class="field" style="margin-bottom:10px;"><span>Rent for today (₱)</span>
-    <input type="text" inputmode="decimal" id="rent-input" value="${day.rent?day.rent:''}" placeholder="e.g. 4500"></label>
-    <label class="field" style="margin-bottom:0;"><span>Labor cost for today (₱)</span>
-    <input type="text" inputmode="decimal" id="labor-input" value="${day.laborCost?day.laborCost:''}" placeholder="e.g. staff wages for this day"></label>
-  </div>`;
-
-  html += `<div class="card">
-    <h2 style="margin:0 0 10px;font-size:18px;font-weight:750;font-stretch:90%;line-height:1.15;">Day expenses</h2>
-    <p class="helptext">Anything you spend during the day, tagged Personal or Operations. Personal spend is tracked for your visibility only — it never touches Revenue, Cost, or Profit below.</p>
-    <label class="field"><span>Description</span><input type="text" id="exp-desc" placeholder="e.g. lunch for myself, SLEX toll"></label>
-    <label class="field"><span>Amount (₱)</span><input type="number" id="exp-amount" placeholder="e.g. 150"></label>
-    <label class="field" style="margin-bottom:0;"><span>Category</span>
-      <select id="exp-category"><option value="Operations">Operations</option><option value="Personal">Personal</option></select>
-    </label>
-    ${mAccounts().length?`<label class="field" style="margin:12px 0 0"><span>Paid from</span><select id="exp-paidfrom">${mAccounts().map(a=>`<option value="${a.id}" ${a.group==='cash'?'selected':''}>${escapeHtml(a.name)}</option>`).join("")}</select></label>`:''}
-    <button class="btn primary full" id="exp-add" style="margin-top:10px;">Add expense</button>
-  </div>`;
-  if((day.expenses||[]).length>0){
-    html += `<div class="card" id="exp-list">`;
-    day.expenses.slice().reverse().forEach(x=>{
-      html += `<div class="logrow"><div><div class="li-name">${escapeHtml(x.description)}</div>
-        <div class="li-meta">${x.category==="Personal"?'<span style="color:var(--amb);">Personal</span>':'Operations'}</div></div>
-        <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:800;">${money(x.amount)}</span>
-        <button class="li-del" data-exp="${x.id}">&times;</button></div></div>`;
-    });
-    html += `</div>`;
-  }
-
-  html += `<div class="card">
-    <h2 style="margin:0 0 8px;font-size:18px;font-weight:750;font-stretch:90%;line-height:1.15;">Financial breakdown</h2>
-    <div class="tablewrap"><table>
-      <tr><td>Revenue</td><td class="num">${money(dt.revenue)}</td></tr>
-      <tr><td>Food cost (COGS)</td><td class="num">${money(dt.foodCost)}</td></tr>
-      <tr><td style="font-weight:800;">Gross profit</td><td class="num" style="font-weight:800;">${money(dt.grossProfit)}</td></tr>
-      <tr><td>Gross margin</td><td class="num">${dt.grossMarginPct.toFixed(1)}%</td></tr>
-      <tr><td>Prime cost (food + labor)</td><td class="num">${money(dt.primeCost)} (${dt.primeCostPct.toFixed(1)}%)</td></tr>
-      <tr><td>Rent</td><td class="num">${money(dt.rent)}</td></tr>
-      <tr><td>Labor</td><td class="num">${money(dt.laborCost)}</td></tr>
-      <tr><td>Other operating expenses</td><td class="num">${money(dt.opExFromLog)}</td></tr>
-      <tr><td style="font-weight:800;">Net profit</td><td class="num" style="font-weight:800;color:${dt.netProfit>=0?'var(--grn)':'var(--red)'};">${money(dt.netProfit)}</td></tr>
+    <div class="card"><h2 style="margin:0 0 10px;font-size:18px">Rent and staff</h2>
+      <div class="row" style="gap:8px"><label class="field grow" style="margin:0"><span>Rent for today</span><input type="text" inputmode="decimal" id="rent-input" value="${day.rent?day.rent:''}" placeholder="₱"></label>
+      <label class="field grow" style="margin:0"><span>Staff pay for today</span><input type="text" inputmode="decimal" id="labor-input" value="${day.laborCost?day.laborCost:''}" placeholder="₱"></label></div>
+    </div>`;
+  } else {
+    html+=`<div class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:18px">End of day</h2><button class="link" id="rp-copy2">Copy summary</button></div>${reportBodyHTML(ev,day)}</div>`;
+    html+=`<div class="card"><h2 style="margin:0 0 8px;font-size:18px">Profit today</h2><div class="tablewrap"><table>
+      <tr><td>Sales</td><td class="num">${money(dt.revenue)}</td></tr>
+      <tr><td>Food cost</td><td class="num">−${money(dt.foodCost)}</td></tr>
+      <tr><td style="font-weight:800">Gross profit</td><td class="num" style="font-weight:800">${money(dt.grossProfit)} <span class="small mute">${dt.grossMarginPct.toFixed(1)}%</span></td></tr>
+      <tr><td>Rent</td><td class="num">−${money(dt.rent)}</td></tr><tr><td>Staff</td><td class="num">−${money(dt.laborCost)}</td></tr><tr><td>Other business costs</td><td class="num">−${money(dt.opExFromLog)}</td></tr>
+      <tr><td style="font-weight:800">Net profit</td><td class="num" style="font-weight:800;color:${dt.netProfit>=0?'var(--grn)':'var(--red)'}">${money(dt.netProfit)}</td></tr>
+      <tr><td>Prime cost (food + staff)</td><td class="num">${money(dt.primeCost)} <span class="small mute">${dt.primeCostPct.toFixed(1)}%</span></td></tr>
       <tr><td>Tithe (10% of gross profit)</td><td class="num">${money(dt.tithe)}</td></tr>
-      <tr><td style="font-weight:800;color:var(--nvy);">Owner's Draw (15% of net profit)</td><td class="num" style="font-weight:800;color:var(--nvy);">${money(dt.ownerDraw15)}</td></tr>
-      ${dt.personalSpend>0?`<tr><td style="color:var(--amb);">Personal spend today (not counted above)</td><td class="num" style="color:var(--amb);">${money(dt.personalSpend)}</td></tr>`:""}
-    </table></div>
-    <button class="btn primary full" id="record-draw" style="margin-top:10px;">Record this Owner's Draw as taken</button>
-  </div>`;
-
-  if(dt.count>0){
-    html += `<h2 class="sectitle">Recent entries</h2><div class="card">`;
-    day.entries.slice().reverse().slice(0,15).forEach(en=>{
-      const q=en.qty||1;
-      html += `<div class="logrow"><div><div class="li-name">${q>1?q+"x ":""}${escapeHtml(productLabel(en.product))}</div>
-        <div class="li-meta">${escapeHtml(en.payment)} · ${money(lineUnitPrice(en)*q)}</div></div>
-        <button class="li-del" data-entry="${en.id}">&times;</button></div>`;
-    });
-    html += `</div>`;
+      <tr><td style="font-weight:800">Owner's draw (15% of net profit)</td><td class="num" style="font-weight:800">${money(dt.ownerDraw15)}</td></tr>
+      ${dt.personalSpend>0?`<tr><td style="color:var(--amb)">Personal spend (not counted)</td><td class="num" style="color:var(--amb)">${money(dt.personalSpend)}</td></tr>`:''}
+    </table></div><button class="btn" id="record-draw" style="width:100%;margin-top:10px">Record owner's draw as taken</button></div>`;
+    html+=`<div class="card"><h2 style="margin:0 0 8px;font-size:18px">Whole event</h2><div class="tablewrap"><table>
+      <tr><th>Day</th><th style="text-align:right">Items</th><th style="text-align:right">Sales</th><th style="text-align:right">Profit</th></tr>
+      ${ev.days.map(d=>{ const t=dayTotals(d); return `<tr><td>${escapeHtml(d.label)}</td><td class="num">${t.count}</td><td class="num">${money(t.revenue)}</td><td class="num" style="color:${t.profit>=0?'var(--grn)':'var(--red)'}">${money(t.profit)}</td></tr>`; }).join('')}
+      <tr><td style="font-weight:800">Total</td><td class="num" style="font-weight:800">${et.count}</td><td class="num" style="font-weight:800">${money(et.revenue)}</td><td class="num" style="font-weight:800;color:${et.profit>=0?'var(--grn)':'var(--red)'}">${money(et.profit)}</td></tr></table></div>
+      <details style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">Budget vs actual</summary>
+      <div class="row" style="gap:8px;margin-top:10px"><label class="field grow" style="margin:0"><span>Rent</span><input type="text" inputmode="decimal" id="budget-rent" value="${(ev.budget&&ev.budget.rent)||''}" placeholder="₱"></label>
+        <label class="field grow" style="margin:0"><span>Staff</span><input type="text" inputmode="decimal" id="budget-labor" value="${(ev.budget&&ev.budget.labor)||''}" placeholder="₱"></label>
+        <label class="field grow" style="margin:0"><span>Ingredients</span><input type="text" inputmode="decimal" id="budget-ingredients" value="${(ev.budget&&ev.budget.ingredients)||''}" placeholder="₱"></label></div>
+      <button class="btn small" id="budget-save" style="margin-top:8px">Save budget</button>
+      ${ev.budget?`<div class="tablewrap" style="margin-top:10px"><table><tr><th></th><th style="text-align:right">Budget</th><th style="text-align:right">Actual</th><th style="text-align:right">Left</th></tr>
+        ${[['Rent',ev.budget.rent,et.rentTotal],['Staff',ev.budget.labor,et.laborTotal],['Ingredients',ev.budget.ingredients,et.foodCost]].map(([l,bv,av])=>`<tr><td>${l}</td><td class="num">${money(bv||0)}</td><td class="num">${money(av)}</td><td class="num" style="color:${av<=(bv||0)?'var(--grn)':'var(--red)'}">${money((bv||0)-av)}</td></tr>`).join('')}</table></div>`:''}
+      </details></div>`;
   }
-
-  html += `<h2 class="sectitle">Event summary — all days</h2><div class="card tablewrap"><table>
-    <tr><th>Day</th><th style="text-align:right;">Items</th><th style="text-align:right;">Revenue</th><th style="text-align:right;">Profit</th></tr>`;
-  ev.days.forEach(d=>{ const t=dayTotals(d); html+=`<tr><td>${escapeHtml(d.label)}</td><td class="num">${t.count}</td><td class="num">${money(t.revenue)}</td><td class="num" style="color:${t.profit>=0?'var(--grn)':'var(--red)'};">${money(t.profit)}</td></tr>`; });
-  html += `<tr><td style="font-weight:800;">Total</td><td class="num" style="font-weight:800;">${et.count}</td><td class="num" style="font-weight:800;">${money(et.revenue)}</td><td class="num" style="font-weight:800;color:${et.profit>=0?'var(--grn)':'var(--red)'};">${money(et.profit)}</td></tr>
-  </table></div>`;
-
-  main.innerHTML = html;
-  document.getElementById("back-home").addEventListener("click", ()=>{ state.currentEventId=null; render(); });
-  document.getElementById("budget-save").addEventListener("click", async ()=>{
-    ev.budget = {
-      rent: parseFloat(document.getElementById("budget-rent").value)||0,
-      labor: parseFloat(document.getElementById("budget-labor").value)||0,
-      ingredients: parseFloat(document.getElementById("budget-ingredients").value)||0
-    };
-    await saveData(); showToast("Budget saved"); render();
-  });
-  document.getElementById("edit-event").addEventListener("click", ()=>editEventSheet(ev.id));
-  document.querySelectorAll("#daytabs button[data-day]").forEach(b=>b.addEventListener("click",()=>{state.currentDayId=b.getAttribute("data-day");render();}));
-  document.getElementById("add-day").addEventListener("click", async ()=>{
-    const nd={id:uid("day"),label:"Day "+(ev.days.length+1),entries:[],rent:0,laborCost:0,allocations:[],expenses:[]};
-    ev.days.push(nd); state.currentDayId=nd.id; await saveData(); render();
-  });
-  document.getElementById("rent-input").addEventListener("change", async e=>{
-    day.rent=parseFloat(e.target.value)||0; await saveData(); render();
-  });
-  document.getElementById("labor-input").addEventListener("change", async e=>{
-    day.laborCost=parseFloat(e.target.value)||0; await saveData(); render();
-  });
-  document.getElementById("exp-add").addEventListener("click", async ()=>{
-    const description = document.getElementById("exp-desc").value.trim();
-    const amount = parseFloat(document.getElementById("exp-amount").value)||0;
-    const category = document.getElementById("exp-category").value;
-    if(!description){ showToast("Add a description first"); return; }
-    if(amount<=0){ showToast("Enter an amount first"); return; }
-    if(!day.expenses) day.expenses=[];
-    day.expenses.push({id:uid("exp"), description, amount, category, date:todayKey(), ts:new Date().toISOString(), paidFrom:(document.getElementById("exp-paidfrom")||{}).value||null});
-    await saveData(); showToast("Expense logged"); render();
-  });
-  document.querySelectorAll(".li-del[data-exp]").forEach(b=>{
-    b.addEventListener("click", async ()=>{
-      day.expenses = (day.expenses||[]).filter(x=>x.id!==b.getAttribute("data-exp"));
-      await saveData(); render();
-    });
-  });
-  document.getElementById("record-draw").addEventListener("click", async ()=>{
-    if(dt.ownerDraw15<=0){ showToast("No positive owner's draw to record for today"); return; }
-    if(!state.ownerDrawLog) state.ownerDrawLog=[];
-    state.ownerDrawLog.push({id:uid("draw"), date:new Date().toISOString().slice(0,10), amount:dt.ownerDraw15, source:ev.name+" — "+day.label, notes:""});
-    await saveData(); showToast("Owner's Draw of "+money(dt.ownerDraw15)+" recorded"); render();
-  });
-  document.getElementById("alloc-add").addEventListener("click", async ()=>{
-    const item = document.getElementById("alloc-item").value;
-    const qty = parseFloat(document.getElementById("alloc-qty").value)||0;
-    if(qty<=0){ showToast("Enter a quantity first"); return; }
-    if(!day.allocations) day.allocations=[];
-    day.allocations.push({id:uid("alloc"), item, qty});
-    await saveData(); showToast("Added "+qty+" "+item+" to today's stock"); render();
-  });
-  main.querySelectorAll(".li-del[data-allocitem]").forEach(b=>b.addEventListener("click", async ()=>{
-    const itemName = b.getAttribute("data-allocitem");
-    day.allocations = (day.allocations||[]).filter(a=>a.item!==itemName);
-    await saveData(); render();
-  }));
-  main.querySelectorAll(".prodbtn").forEach(b=>b.addEventListener("click",()=>{state.pendingProduct=b.getAttribute("data-prod");showPaySheet();}));
-  main.querySelectorAll(".li-del[data-entry]").forEach(b=>b.addEventListener("click", async ()=>{
-    day.entries=day.entries.filter(e=>e.id!==b.getAttribute("data-entry")); await saveData(); render();
-  }));
+  main.innerHTML=html;
+  const on=(id,ev2,f)=>{ const el=document.getElementById(id); if(el) el.addEventListener(ev2,f); };
+  on("back-home","click",()=>{ state.currentEventId=null; render(); scrollTo(0,0); });
+  on("edit-event","click",()=>editEventSheet(evId));
+  main.querySelectorAll("#daytabs button[data-day]").forEach(b=>b.onclick=()=>{ state.currentDayId=b.dataset.day; render(); });
+  on("add-day","click",async()=>{ const e2=E(); const nd={id:uid("day"),label:"Day "+(e2.days.length+1),entries:[],rent:0,laborCost:0,allocations:[],expenses:[]}; e2.days.push(nd); state.currentDayId=nd.id; state.dayTab='sell'; render(); await saveData(); });
+  main.querySelectorAll('.keys [data-go]').forEach(b=>b.onclick=()=>{ state.dayTab=b.dataset.go; render(); scrollTo(0,0); });
+  main.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{ state.view=b.dataset.goto; render(); scrollTo(0,0); });
+  on("open-booth","click",()=>boothListSheet());
+  if(tab==='sell'){
+    main.querySelectorAll(".prodbtn").forEach(b=>b.addEventListener("click",()=>{ if(b.classList.contains("soldout") && !confirm(productLabel(b.dataset.prod)+" shows 0 patties left. Add it anyway?")) return; posAdd(dayId, b.dataset.prod); }));
+    wireQueue(main, ev, day); posBadges(dayId); drawPanel();
+    const rp=main.querySelector('#pos-report'); if(rp) rp.onclick=()=>{ state.dayTab='numbers'; render(); scrollTo(0,0); };
+  }
+  if(tab==='stock') wireBooth(main, day);
+  if(tab==='cash'){
+    wireDrawer(main, day);
+    on("rent-input","change",async e=>{ D().rent=parseFloat(e.target.value)||0; render(); await saveData(); });
+    on("labor-input","change",async e=>{ D().laborCost=parseFloat(e.target.value)||0; render(); await saveData(); });
+    on("exp-add","click",async()=>{ const description=document.getElementById("exp-desc").value.trim(), amount=parseFloat(document.getElementById("exp-amount").value)||0, category=document.getElementById("exp-category").value;
+      if(!description){ showToast("Add what it was for"); return; } if(amount<=0){ showToast("Enter an amount"); return; }
+      const d=D(); (d.expenses=d.expenses||[]).push({id:uid("exp"), description, amount, category, date:dayDate(d)||todayKey(), ts:new Date().toISOString(), paidFrom:(document.getElementById("exp-paidfrom")||{}).value||null});
+      render(); showToast("Added"); await saveData(); });
+    main.querySelectorAll("[data-exp]").forEach(b=>b.onclick=async()=>{ const d=D(); d.expenses=(d.expenses||[]).filter(x=>x.id!==b.dataset.exp); render(); await saveData(); });
+  }
+  if(tab==='numbers'){
+    on("rp-copy2","click",()=>{ reportSheet(E(), D()); setTimeout(()=>{ const c=document.querySelector('#rp-copy'); if(c) c.click(); },50); });
+    on("record-draw","click",async()=>{ const t=dayTotals(D()); if(t.ownerDraw15<=0){ showToast("No owner's draw to record for today"); return; }
+      (state.ownerDrawLog=state.ownerDrawLog||[]).push({id:uid("draw"), date:todayKey(), amount:t.ownerDraw15, source:E().name+" — "+D().label, notes:""}); showToast("Owner's draw of "+money(t.ownerDraw15)+" recorded"); render(); await saveData(); });
+    on("budget-save","click",async()=>{ E().budget={rent:parseFloat(document.getElementById("budget-rent").value)||0, labor:parseFloat(document.getElementById("budget-labor").value)||0, ingredients:parseFloat(document.getElementById("budget-ingredients").value)||0}; showToast("Budget saved"); render(); await saveData(); });
+  }
 }
 function showPaySheet(){
   const overlay=document.createElement("div"); overlay.className="overlay";
@@ -2237,6 +2171,758 @@ function showPaySheet(){
   }));
   document.getElementById("cancel-pay").addEventListener("click",()=>document.body.removeChild(overlay));
   overlay.addEventListener("click", e=>{ if(e.target===overlay) document.body.removeChild(overlay); });
+}
+
+/* ===================== POS: cart, checkout, orders, drawer, end-of-day ===================== */
+// How a sale is stored (unchanged for old sales, so Money, Dashboard and reports keep working):
+//   day.entries  one line per product in an order: {product, qty, unitPrice, unitCost, payment, time,
+//                orderId, orderNo, disc (₱ off this line), pays ({Cash:x, GCash:y} on split payments)}
+//   day.orders   one per checkout: number, status (waiting → ready → done, or void), note, payment,
+//                amount given and change, discount details, timestamps
+//   day.voids    voided lines are moved here with the reason, so no total counts them
+//   day.drawer   {float, counted, countedAt}; day.cashMoves: cash added to or taken out of the drawer
+const cur = n => { const v=Math.round((Number(n)||0)*100)/100; return '₱'+v.toLocaleString('en-PH',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}); };
+const r2 = n => Math.round((Number(n)||0)*100)/100;
+// Saving can replace the pop-up data with the merged copy from the Sheet, so every action looks
+// the day up again at the moment it is tapped instead of holding on to an older copy.
+function liveDay(evId, dayId){ const ev=getEvent(evId); return ev ? getDay(ev, dayId) : null; }
+function lineGross(en){ return lineUnitPrice(en)*(en.qty||1); }
+function lineNet(en){ return r2(lineGross(en) - (Number(en.disc)||0)); }
+function linePays(en){ if(en.pays && typeof en.pays==='object') return en.pays; return {[en.payment||'Cash']: lineNet(en)}; }
+
+/* ----- settings: discount presets and the hand-over check ----- */
+function posCfg(){ const s=state.moneySettings=state.moneySettings||{}; s.pos=s.pos||{}; s.pos.presets=s.pos.presets||[]; s.pos.check=s.pos.check||{on:false,text:''}; return s.pos; }
+
+/* ----- the cart (kept on this device until checkout, survives a refresh) ----- */
+const CART_KEY='beefx-cart-v1';
+let CART = (()=>{ try{ return JSON.parse(localStorage.getItem(CART_KEY))||{}; }catch(e){ return {}; } })();
+function cartFor(dayId){ if(!CART[dayId]) CART[dayId]={lines:[],note:''}; return CART[dayId]; }
+function saveCart(){ try{ localStorage.setItem(CART_KEY, JSON.stringify(CART)); }catch(e){} }
+function cartCount(c){ return c.lines.reduce((s,l)=>s+l.qty,0); }
+function cartGross(c){ return r2(c.lines.reduce((s,l)=>s+sellPrice(l.product)*l.qty,0)); }
+function posAdd(dayId, product){
+  const c=cartFor(dayId), l=c.lines.find(x=>x.product===product);
+  if(l) l.qty++; else c.lines.push({product, qty:1});
+  saveCart(); drawPanel(); posBadges(dayId);
+}
+function nextOrderNo(day){ return (day.orders||[]).reduce((m,o)=>Math.max(m,Number(o.no)||0),0)+1; }
+
+/* ----- discounts ----- */
+// Returns ₱ off for each cart line. Senior citizen / PWD: 20% on the units for their own consumption.
+function discLines(c, d){
+  const out=c.lines.map(()=>0); if(!d) return out;
+  const gross=c.lines.map(l=>sellPrice(l.product)*l.qty), G=gross.reduce((a,b)=>a+b,0);
+  if(d.type==='senior'||d.type==='pwd'){ c.lines.forEach((l,i)=>{ const u=Math.min(l.qty, (d.units||{})[l.product]||0); out[i]=r2(sellPrice(l.product)*u*0.20); }); return out; }
+  if(d.pct){ c.lines.forEach((l,i)=>out[i]=r2(gross[i]*d.pct/100)); return out; }
+  if(d.amount){ const A=Math.min(Number(d.amount)||0, G); let left=A; c.lines.forEach((l,i)=>{ const v = i===c.lines.length-1 ? r2(left) : r2(A*gross[i]/(G||1)); out[i]=v; left-=v; }); }
+  return out;
+}
+
+/* ----- the bar at the bottom while an order is being built ----- */
+function posCartBar(){ const bar=document.getElementById('cartbar'); if(bar) bar.remove(); }
+function posBadges(dayId){
+  posCounts(dayId);
+  const c=cartFor(dayId);
+  document.querySelectorAll('.prodbtn').forEach(b=>{ const l=c.lines.find(x=>x.product===b.dataset.prod); let s=b.querySelector('.incart');
+    if(l){ if(!s){ s=document.createElement('span'); s.className='incart'; b.appendChild(s); } s.textContent=l.qty; } else if(s) s.remove(); });
+}
+
+/* ----- checkout ----- */
+// The order panel sits beside the product buttons and is always open: every tap on a product
+// shows up here straight away, with the total, name, requests, payment, amount given and change.
+function checkoutSheet(){ drawPanel(); const p=document.getElementById('opanel'); if(p) p.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+function drawPanel(focusId){
+  const P=document.getElementById('opanel'); if(!P) return;
+  const ev=getEvent(state.currentEventId), day=ev&&liveDay(ev.id,state.currentDayId); if(!day) return;
+  const c=cartFor(day.id); c.pay=c.pay||'Cash'; c.split=c.split||{}; if(c.given===undefined) c.given='';
+  const K={ pay:c.pay, given:c.given, split:c.split, disc:c.disc||null };
+  const dl=discLines(c,K.disc), D=r2(dl.reduce((a,b)=>a+b,0)), G=cartGross(c), T=r2(G-D), t={dl,D,G,T};
+  const n=cartCount(c), given=Number(K.given)||0;
+  const splitSum=r2(PAYMENTS.reduce((s2,p)=>s2+(Number(K.split[p])||0),0)), cashPart=K.pay==='Split'?(Number(K.split.Cash)||0):T;
+  const showCash = K.pay==='Cash' || (K.pay==='Split' && cashPart>0);
+  const change=r2(given-cashPart), short=K.given!=='' && change<0;
+  const splitOk = K.pay!=='Split' || Math.abs(splitSum-T)<0.005;
+  const ok = n>0 && splitOk && !(showCash && short);
+  P.innerHTML=`
+    <div class="op-head"><b>Order #${nextOrderNo(day)}</b><span class="grow"></span>${n?`<button class="link" id="op-clear">Clear</button>`:''}</div>
+    <div class="op-fields">
+      <input id="co-name" type="text" value="${escapeHtml(c.name||'')}" placeholder="Customer name" autocomplete="off" autocapitalize="words">
+      <input id="co-note" type="text" value="${escapeHtml(c.note||'')}" placeholder="Special requests (e.g. no onions)">
+    </div>
+    ${n?`<div class="colines">${c.lines.map((l,i)=>`<div class="coline"><span class="grow"><b>${escapeHtml(productLabel(l.product))}</b><span class="small mute" style="display:block">${cur(sellPrice(l.product)*l.qty)}${dl[i]?` · ${cur(dl[i])} off`:''}</span></span>
+      <button class="round soft" data-m="${i}" aria-label="One less">−</button><b class="num" style="min-width:24px;text-align:center">${l.qty}</b><button class="round soft" data-p="${i}" aria-label="One more">+</button></div>`).join('')}</div>`
+      :`<p class="mute op-empty">Tap a product to start the order.</p>`}
+    <div class="op-foot">
+    <div class="op-total">${D?`<div class="row small"><span class="grow mute">Subtotal ${cur(G)}</span><span>${escapeHtml(K.disc.label)} −${cur(D)} <button class="link" id="co-undisc">Remove</button></span></div>`:''}
+      <div class="row" style="align-items:baseline"><span class="grow" style="font-weight:700">Total</span><b class="num op-big">${cur(T)}</b></div></div>
+    <div class="seg op-pay">${PAYMENTS.concat('Split').map(p=>`<button data-pay="${p}" class="${K.pay===p?'on':''}">${p}</button>`).join('')}</div>
+    ${K.pay==='Split'?`<div class="op-split">${PAYMENTS.map(p=>`<label><span class="small">${p}</span><input data-split="${p}" type="text" inputmode="decimal" value="${K.split[p]||''}" placeholder="₱0"></label>`).join('')}</div>
+      <p class="small" style="margin:6px 0 0;${splitOk?'':'color:var(--red)'}">${splitOk?'Split adds up to the total.':(splitSum<T?`${cur(T-splitSum)} still to assign`:`${cur(splitSum-T)} more than the total`)}</p>`:''}
+    ${showCash?`<div class="op-cash"><label><span class="small">Amount given${K.pay==='Split'?' (cash)':''}</span><input id="co-given" type="text" inputmode="decimal" value="${K.given}" placeholder="${n?cur(cashPart):'₱'}" autocomplete="off"></label>
+      <div class="op-change ${short?'short':''}"><span class="small">${short?'Short by':'Change'}</span><b class="num">${K.given===''?'—':cur(Math.abs(change))}</b></div></div>
+      ${!short && change>0?`<p class="small mute" style="margin:6px 0 0">${changeBreakdown(change)}</p>`:''}`:''}
+    <div class="row" style="gap:8px;margin-top:12px">${n&&!D?`<button class="btn" id="co-disc">${ic('plus')} Discount</button>`:''}<button class="btn go grow op-done" id="co-done" ${ok?'':'disabled'}>${n?`Complete · ${cur(T)}`:'Complete order'}</button></div></div>`;
+  const redraw=(id)=>{ saveCart(); drawPanel(id); posCounts(day.id); };
+  P.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ c.lines[+b.dataset.p].qty++; redraw(); posBadges(day.id); });
+  P.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ const l=c.lines[+b.dataset.m]; l.qty--; if(l.qty<=0) c.lines.splice(+b.dataset.m,1); if(!c.lines.length){ c.disc=null; } redraw(); posBadges(day.id); });
+  const clr=P.querySelector('#op-clear'); if(clr) clr.onclick=()=>{ delete CART[day.id]; saveCart(); drawPanel(); posBadges(day.id); };
+  P.querySelector('#co-name').oninput=e=>{ c.name=e.target.value; saveCart(); };
+  P.querySelector('#co-note').oninput=e=>{ c.note=e.target.value; saveCart(); };
+  P.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{ c.pay=b.dataset.pay; redraw(c.pay==='Cash'?'co-given':null); });
+  const keepCaret=(sel)=>{ const el=P.querySelector(sel); if(!el) return; const pos=el.selectionStart; return ()=>{ const e2=P.querySelector(sel); if(e2){ e2.focus(); try{ e2.setSelectionRange(pos,pos); }catch(x){} } }; };
+  const g=P.querySelector('#co-given'); if(g) g.oninput=e=>{ c.given=e.target.value.replace(/[^\d.]/g,''); const back=keepCaret('#co-given'); saveCart(); drawPanel(); back&&back(); };
+  P.querySelectorAll('[data-split]').forEach(inp=>inp.oninput=e=>{ const p=inp.dataset.split; c.split[p]=e.target.value.replace(/[^\d.]/g,''); const back=keepCaret(`[data-split="${p}"]`); saveCart(); drawPanel(); back&&back(); });
+  const ad=P.querySelector('#co-disc'); if(ad) ad.onclick=()=>discountPicker(c, d=>{ c.disc=d; saveCart(); });
+  const ud=P.querySelector('#co-undisc'); if(ud) ud.onclick=()=>{ c.disc=null; redraw(); };
+  P.querySelector('#co-done').onclick=()=>{ if(!ok) return; completeOrder(ev, day, c, K, t); };
+  if(focusId){ const f=P.querySelector('#'+focusId); if(f) f.focus(); }
+  fitPanel();
+}
+// On iPad and laptop the panel always fits between the top of the screen and the bottom bar,
+// so Complete is never hidden; the items scroll inside it if the order is long.
+function fitPanel(){ const P=document.getElementById('opanel'); if(!P) return; if(innerWidth<700){ P.style.maxHeight=''; return; }
+  const top=Math.max(76, P.getBoundingClientRect().top); P.style.maxHeight=Math.max(420, innerHeight-top-(document.body.classList.contains('inday')?100:20))+'px'; }
+addEventListener('scroll', ()=>{ if(document.getElementById('opanel')) fitPanel(); }, {passive:true}); addEventListener('resize', ()=>fitPanel());
+function changeBreakdown(ch){
+  const D=[1000,500,200,100,50,20,10,5,1]; let left=Math.floor(ch+0.0001), out=[];
+  D.forEach(d=>{ const n=Math.floor(left/d); if(n){ out.push(`${n} × ₱${d}`); left-=n*d; } });
+  const cents=r2(ch-Math.floor(ch+0.0001)); if(cents>0) out.push(`₱${cents.toFixed(2)} in centavos`);
+  return 'Give: '+out.join(', ');
+}
+function discountPicker(c, done){
+  const cfg=posCfg();
+  const sheet=openSheet('Add a discount', `
+    <div class="list">
+      <button class="item" data-d="senior"><span class="grow"><b>Senior citizen · 20%</b><span class="small mute" style="display:block">On the food for their own consumption</span></span>${ic('chev')}</button>
+      <button class="item" data-d="pwd"><span class="grow"><b>PWD · 20%</b><span class="small mute" style="display:block">On the food for their own consumption</span></span>${ic('chev')}</button>
+      ${cfg.presets.map(p=>`<button class="item" data-preset="${p.id}"><span class="grow"><b>${escapeHtml(p.name)}</b><span class="small mute" style="display:block">${p.pct?p.pct+'% off the order':cur(p.amount)+' off the order'}</span></span>${ic('chev')}</button>`).join('')}
+    </div>
+    <p class="eyebrow" style="margin-top:18px">One-time discount</p>
+    <div class="row" style="gap:8px"><input id="dc-pct" type="text" inputmode="decimal" placeholder="% off" style="flex:1"><input id="dc-amt" type="text" inputmode="decimal" placeholder="₱ off" style="flex:1"></div>
+    <input id="dc-why" type="text" placeholder="Reason (e.g. church friend, bundle)" style="margin-top:8px">
+    <button class="btn go" id="dc-apply" style="width:100%;margin-top:10px">Apply</button>
+    <p class="small mute" style="margin-top:12px">Saved discounts (like friends or church) are set up under Orders → Settings.</p>`);
+  const back=()=>{ closeSheet(); drawPanel(); };
+  sheet.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{ const p=cfg.presets.find(x=>x.id===b.dataset.preset); done({type:'preset',label:p.name+(p.pct?` (${p.pct}%)`:''),pct:Number(p.pct)||0,amount:Number(p.amount)||0}); back(); });
+  sheet.querySelector('#dc-apply').onclick=()=>{ const pct=Number(sheet.querySelector('#dc-pct').value)||0, amt=Number(sheet.querySelector('#dc-amt').value)||0, why=sheet.querySelector('#dc-why').value.trim();
+    if(!pct && !amt){ showToast('Enter a % or ₱ amount'); return; } if(pct>100){ showToast('That is more than 100%'); return; }
+    done({type:'custom',label:(why||'Discount')+(pct?` (${pct}%)`:''),pct,amount:pct?0:amt,why}); back(); };
+  sheet.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>seniorSheet(c, b.dataset.d, done));
+}
+function seniorSheet(c, type, done){
+  const units={}; const total=cartCount(c); c.lines.forEach(l=>units[l.product]= total===1 ? 1 : 0);
+  const label = type==='senior'?'Senior citizen':'PWD';
+  const sheet=openSheet(label+' discount', `
+    <p class="small" style="margin-top:0">Pick only what the ${type==='senior'?'senior citizen':'person with disability'} will eat themselves. The 20% applies to those items.</p>
+    <div id="sc-lines"></div>
+    <label class="field" style="margin-top:12px"><span>Name</span><input id="sc-name" type="text" autocomplete="off"></label>
+    <label class="field"><span>${type==='senior'?'Senior citizen (OSCA)':'PWD'} ID number</span><input id="sc-id" type="text" autocomplete="off"></label>
+    <p class="small mute">Kept in this day's report, because discounted sales to seniors and PWDs need their own record.</p>
+    <button class="btn go" id="sc-apply" style="width:100%;margin-top:6px">Apply 20%</button>`);
+  const draw=()=>{ sheet.querySelector('#sc-lines').innerHTML=c.lines.map(l=>`<div class="coline"><span class="grow"><b>${escapeHtml(productLabel(l.product))}</b><span class="small mute" style="display:block">${l.qty} in the order</span></span>
+      <button class="round soft" data-um="${escapeHtml(l.product)}">−</button><b class="num" style="min-width:26px;text-align:center">${units[l.product]}</b><button class="round soft" data-up="${escapeHtml(l.product)}">+</button></div>`).join('');
+    sheet.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const l=c.lines.find(x=>x.product===b.dataset.up); if(units[l.product]<l.qty){ units[l.product]++; draw(); } });
+    sheet.querySelectorAll('[data-um]').forEach(b=>b.onclick=()=>{ if(units[b.dataset.um]>0){ units[b.dataset.um]--; draw(); } }); };
+  draw();
+  sheet.querySelector('#sc-apply').onclick=()=>{
+    if(!Object.values(units).some(Boolean)){ showToast('Pick at least one item'); return; }
+    const name=sheet.querySelector('#sc-name').value.trim(), idNo=sheet.querySelector('#sc-id').value.trim();
+    if(!name || !idNo){ showToast('Add their name and ID number'); return; }
+    done({type, label:label+' (20%)', units:Object.assign({},units), name, idNo}); closeSheet(); drawPanel();
+  };
+}
+async function completeOrder(ev0, day0, c, K, t){
+  const ev=getEvent(ev0.id), day=liveDay(ev0.id, day0.id); if(!day){ showToast('This day could not be found. Nothing was lost: the order is still in the cart.'); return; }
+  const now=new Date().toISOString(), id=uid('order'), no=nextOrderNo(day);
+  let pays=null;
+  if(K.pay==='Split'){ pays={}; PAYMENTS.forEach(p=>{ const v=Number(K.split[p])||0; if(v>0) pays[p]=r2(v); }); if(Object.keys(pays).length===1){ K.pay=Object.keys(pays)[0]; pays=null; } }
+  const lines=c.lines.map((l,i)=>{ const e=Object.assign({id:uid('sale'), time:now, orderId:id, orderNo:no, payment:K.pay==='Split'?'Split':K.pay}, snapshotLine(l.product,l.qty));
+    if(t.dl[i]) e.disc=t.dl[i];
+    if(pays){ const net=r2(lineGross(e)-(e.disc||0)); e.pays={}; Object.entries(pays).forEach(([p,v])=>e.pays[p]=r2(v*net/(t.T||1))); }
+    return e; });
+  if(pays && lines.length){ // make the split on the lines add up exactly
+    Object.keys(pays).forEach(p=>{ const s=r2(lines.reduce((a,e)=>a+(e.pays[p]||0),0)); const last=lines[lines.length-1]; last.pays[p]=r2(last.pays[p]+pays[p]-s); }); }
+  const given = Number(K.given)||0, cashPart = K.pay==='Cash'?t.T:(pays&&pays.Cash)||0;
+  const order={id, no, time:now, status:'waiting', name:(c.name||'').trim(), note:(c.note||'').trim(), payment:K.pay, total:t.T, gross:t.G};
+  if(pays) order.pays=pays;
+  if(cashPart>0 && K.given!==''){ order.given=given; order.change=r2(given-cashPart); }
+  if(K.disc){ order.disc=Object.assign({amount:t.D}, K.disc); }
+  day.entries.push(...lines); (day.orders=day.orders||[]).push(order);
+  delete CART[day.id]; saveCart(); closeSheet();
+  showToast(`Order #${no} saved${order.change>0?' · change '+cur(order.change):''}`);
+  render(); if(posCfg().ticket!==false) ticketSheet(ev.id, day.id, id); await saveData();
+}
+
+/* ----- orders queue ----- */
+const posUI={ tab:'waiting', all:false };
+function dayOrders(day){
+  const list=(day.orders||[]).slice();
+  // earlier sales (before orders existed) show as handed over, one per line
+  const known=new Set(list.map(o=>o.id));
+  (day.entries||[]).filter(e=>!e.orderId || !known.has(e.orderId)).forEach(e=>list.push({id:'legacy:'+e.id, legacy:true, entryId:e.id, time:e.time, status:'done', payment:e.payment, total:lineNet(e)}));
+  return list.sort((a,b)=>(b.time||'')>(a.time||'')?1:-1);
+}
+function orderLines(day,o){ return o.legacy ? day.entries.filter(e=>e.id===o.entryId) : o.status==='void' ? ((day.voids||[]).find(v=>v.orderId===o.id)||{lines:[]}).lines : day.entries.filter(e=>e.orderId===o.id); }
+function mins(a,b){ return Math.max(0,Math.round(((b?new Date(b):new Date())-new Date(a))/60000)); }
+function queueHTML(day){
+  const all=dayOrders(day), by=s=>all.filter(o=>o.status===s);
+  const tabs=[['waiting','Waiting'],['ready','Ready'],['done','Done'],['void','Voided']];
+  const list=by(posUI.tab), shown=posUI.all?list:list.slice(0,posUI.tab==='done'?12:40);
+  return `<section class="posq colbreak"><div class="row" style="margin:26px 0 10px"><h2 class="grow" style="margin:0">Orders</h2><button class="round soft" id="pos-settings" aria-label="Order settings">${ic('more')}</button></div>
+    <div class="row" style="gap:8px;margin:0 0 10px"><button class="btn grow" id="pos-board">${ic('ticket')} Ticket board</button><button class="btn grow" id="pos-report">${ic('chart')} End-of-day report</button></div>
+    <div class="seg qtabs">${tabs.map(([k,l])=>`<button data-qt="${k}" class="${posUI.tab===k?'on':''}">${l}${by(k).length?` <span class="qn">${by(k).length}</span>`:''}</button>`).join('')}</div>
+    <div class="qlist">${shown.length?shown.map(o=>orderCard(day,o)).join(''):`<p class="mute" style="padding:14px 2px">${posUI.tab==='waiting'?'No orders waiting.':posUI.tab==='ready'?'Nothing ready for pickup.':posUI.tab==='done'?'No orders handed over yet.':'No voided orders.'}</p>`}
+    ${list.length>shown.length?`<button class="link" id="q-more" style="margin-top:6px">Show all ${list.length}</button>`:''}</div></section>`;
+}
+function orderCard(day,o){
+  const lines=orderLines(day,o), items=lines.map(e=>`${(e.qty||1)>1?(e.qty+'× '):''}${escapeHtml(productLabel(e.product))}`).join(', ');
+  const t=new Date(o.time||Date.now()).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'});
+  const wait = o.status==='waiting' ? `<span class="since" data-since="${o.time}">${mins(o.time)} min</span>` : o.status==='ready' ? `<span class="since" data-since="${o.readyAt}">ready ${mins(o.readyAt)} min</span>` : '';
+  const pay = o.pays ? Object.entries(o.pays).map(([p,v])=>`${p} ${cur(v)}`).join(' + ') : (o.payment||'');
+  return `<div class="qcard q-${o.status}">
+    <div class="row" style="align-items:flex-start;gap:10px"><span class="qno">${o.legacy?'—':'#'+o.no}</span>
+      <span class="grow">${o.name?`<span class="qname">${escapeHtml(o.name)}</span>`:''}<b style="display:block;line-height:1.25">${items||'—'}</b>
+        ${o.note?`<span class="qnote">${escapeHtml(o.note)}</span>`:''}
+        <span class="small mute" style="display:block;margin-top:3px">${t} · ${escapeHtml(pay)}${o.change>0?` · change ${cur(o.change)}`:''}${o.disc?` · ${escapeHtml(o.disc.label)}`:''}${o.status==='void'?` · ${escapeHtml(o.voidReason||'')}`:''}</span></span>
+      <span style="text-align:right"><b class="num">${cur(o.total)}</b>${wait?`<span class="small" style="display:block">${wait}</span>`:''}</span></div>
+    ${o.status!=='void'?`<div class="row" style="gap:8px;margin-top:10px">
+      ${o.status==='waiting'?`<button class="btn go grow" data-ready="${o.id}">Mark ready</button>`:''}
+      ${o.status==='ready'?`<button class="btn go grow" data-hand="${o.id}">Hand over</button>`:''}
+      ${o.status==='done'&&!o.legacy?`<button class="btn grow" data-undo="${o.id}">Back to ready</button>`:''}
+      ${!o.legacy?`<button class="btn" data-ticket="${o.id}" aria-label="Ticket">${ic('ticket')}</button>`:''}
+      <button class="btn" data-void="${o.id}">Void</button></div>`:''}
+  </div>`;
+}
+function wireQueue(main, ev, day){
+  main.querySelectorAll('[data-qt]').forEach(b=>b.onclick=()=>{ posUI.tab=b.dataset.qt; posUI.all=false; render(); });
+  const qm=main.querySelector('#q-more'); if(qm) qm.onclick=()=>{ posUI.all=true; render(); };
+  const evId=ev.id, dayId=day.id, D=()=>liveDay(evId,dayId);
+  const find=id=>((D()||{}).orders||[]).find(o=>o.id===id);
+  main.querySelectorAll('[data-ready]').forEach(b=>b.onclick=async()=>{ const o=find(b.dataset.ready); o.status='ready'; o.readyAt=new Date().toISOString(); showToast(`Call #${o.no}${o.name?' · '+o.name:''}`); render(); await saveData(); });
+  main.querySelectorAll('[data-hand]').forEach(b=>b.onclick=()=>{ const cfg=posCfg(); let o=find(b.dataset.hand);
+    const go=async()=>{ o=find(b.dataset.hand); o.status='done'; o.doneAt=new Date().toISOString(); if(cfg.check.on) o.checked=true; closeSheet(); showToast(`Order #${o.no} handed over`); render(); await saveData(); };
+    if(!cfg.check.on) return go();
+    const s=openSheet(`Check order #${o.no}`, `<div class="qcard" style="margin:0 0 12px">${orderLines(D(),o).map(e=>`<b style="display:block">${(e.qty||1)>1?e.qty+'× ':''}${escapeHtml(productLabel(e.product))}</b>`).join('')}${o.note?`<span class="qnote">${escapeHtml(o.note)}</span>`:''}</div>
+      <p style="white-space:pre-line;margin:0 0 14px">${escapeHtml(cfg.check.text||'Check the order before handing it over.')}</p><button class="btn go" id="ck-ok" style="width:100%">Checked · hand over</button>`);
+    s.querySelector('#ck-ok').onclick=go; });
+  main.querySelectorAll('[data-undo]').forEach(b=>b.onclick=async()=>{ const o=find(b.dataset.undo); o.status='ready'; delete o.doneAt; render(); await saveData(); });
+  main.querySelectorAll('[data-void]').forEach(b=>b.onclick=()=>voidSheet(getEvent(evId), D(), b.dataset.void));
+  main.querySelectorAll('[data-ticket]').forEach(b=>b.onclick=()=>ticketSheet(evId, dayId, b.dataset.ticket));
+  const tb=main.querySelector('#pos-board'); if(tb) tb.onclick=()=>openBoard(evId, dayId);
+  main.querySelector('#pos-report').onclick=()=>reportSheet(getEvent(evId), D());
+  main.querySelector('#pos-settings').onclick=()=>posSettingsSheet();
+}
+function voidSheet(ev, day, oid){
+  let o = oid.startsWith('legacy:') ? dayOrders(day).find(x=>x.id===oid) : (day.orders||[]).find(x=>x.id===oid); if(!o) return;
+  const R=['Wrong item entered','Customer changed their mind','Entered twice','Test entry'];
+  let pick='';
+  const s=openSheet(o.legacy?'Void this sale':`Void order #${o.no}`, `<p class="small" style="margin-top:0">${cur(o.total)} comes off today's sales. The order stays in the Voided list with the reason.</p>
+    <div class="list">${R.map(r=>`<button class="item" data-r="${escapeHtml(r)}"><span class="grow">${r}</span><span class="tick"></span></button>`).join('')}</div>
+    <input id="vd-other" type="text" placeholder="Other reason" style="margin-top:10px">
+    <button class="btn bad" id="vd-go" style="width:100%;margin-top:12px">Void ${cur(o.total)}</button>`);
+  s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ pick=b.dataset.r; s.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b)); s.querySelector('#vd-other').value=''; });
+  s.querySelector('#vd-other').oninput=()=>{ pick=''; s.querySelectorAll('[data-r]').forEach(x=>x.classList.remove('on')); };
+  s.querySelector('#vd-go').onclick=async()=>{
+    const reason = pick || s.querySelector('#vd-other').value.trim(); if(!reason){ showToast('Pick a reason'); return; }
+    day=liveDay(ev.id, day.id); o = o.legacy ? dayOrders(day).find(x=>x.id===oid) : (day.orders||[]).find(x=>x.id===oid); if(!o){ closeSheet(); render(); return; }
+    const lines=orderLines(day,o), ids=new Set(lines.map(e=>e.id)), at=new Date().toISOString();
+    day.entries=day.entries.filter(e=>!ids.has(e.id));
+    (day.voids=day.voids||[]).push({id:uid('void'), orderId:o.legacy?null:o.id, orderNo:o.no||null, lines:clone(lines), reason, at, total:o.total});
+    if(!o.legacy){ o.status='void'; o.voidReason=reason; o.voidAt=at; }
+    closeSheet(); showToast(o.legacy?'Sale voided':`Order #${o.no} voided`); render(); await saveData();
+  };
+}
+function posSettingsSheet(){
+  const cfg=posCfg();
+  const s=openSheet('Order settings', `
+    <p class="eyebrow">Saved discounts</p>
+    <div class="list" id="ps-list">${cfg.presets.map(p=>`<div class="item"><span class="grow"><b>${escapeHtml(p.name)}</b><span class="small mute" style="display:block">${p.pct?p.pct+'% off':cur(p.amount)+' off'}</span></span><button class="round soft" data-delp="${p.id}" aria-label="Remove">${ic('x')}</button></div>`).join('')||'<p class="mute small">None yet.</p>'}</div>
+    <div class="row" style="gap:8px;margin-top:10px"><input id="ps-name" type="text" placeholder="Name (e.g. Church friends)" style="flex:2"><input id="ps-pct" type="text" inputmode="decimal" placeholder="%" style="flex:1"><input id="ps-amt" type="text" inputmode="decimal" placeholder="or ₱" style="flex:1"></div>
+    <button class="btn" id="ps-add" style="width:100%;margin-top:8px">Save discount</button>
+    <p class="eyebrow" style="margin-top:22px">Tickets</p>
+    <label class="row" style="gap:10px;cursor:pointer"><input type="checkbox" id="tk-on" ${cfg.ticket!==false?'checked':''} style="width:22px;height:22px"><span>Show the ticket after each order</span></label>
+    <p class="eyebrow" style="margin-top:22px">Check before handing over</p>
+    <label class="row" style="gap:10px;cursor:pointer"><input type="checkbox" id="ck-on" ${cfg.check.on?'checked':''} style="width:22px;height:22px"><span>Ask for a quick check before an order is handed over</span></label>
+    <textarea id="ck-text" rows="4" placeholder="What to check, one per line (e.g. no paper separators on the cheese)" style="margin-top:10px;width:100%">${escapeHtml(cfg.check.text||'')}</textarea>
+    <button class="btn go" id="ps-save" style="width:100%;margin-top:12px">Save settings</button>`);
+  s.querySelectorAll('[data-delp]').forEach(b=>b.onclick=async()=>{ cfg.presets=cfg.presets.filter(p=>p.id!==b.dataset.delp); await saveData(); posSettingsSheet(); });
+  s.querySelector('#ps-add').onclick=async()=>{ const name=s.querySelector('#ps-name').value.trim(), pct=Number(s.querySelector('#ps-pct').value)||0, amt=Number(s.querySelector('#ps-amt').value)||0;
+    if(!name || (!pct && !amt)){ showToast('Add a name and a % or ₱ amount'); return; }
+    cfg.presets.push({id:uid('disc'), name, pct, amount:pct?0:amt}); await saveData(); posSettingsSheet(); };
+  s.querySelector('#ps-save').onclick=async()=>{ cfg.ticket=s.querySelector('#tk-on').checked; cfg.check={on:s.querySelector('#ck-on').checked, text:s.querySelector('#ck-text').value.trim()}; closeSheet(); showToast('Settings saved'); await saveData(); };
+}
+
+/* ----- tickets ----- */
+function ticketHTML(day, o, big){
+  const t=new Date(o.time).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'});
+  return `<div class="ticket${big?' big':''}">
+    <div class="tk-top"><span class="tk-brand">BEEF✕</span><span class="tk-time">${t}</span></div>
+    <div class="tk-no">#${o.no}</div>
+    ${o.name?`<div class="tk-name">${escapeHtml(o.name)}</div>`:''}
+    <div class="tk-items">${orderLines(day,o).map(e=>`<div><b>${e.qty||1}×</b> ${escapeHtml(productLabel(e.product))}</div>`).join('')}</div>
+    ${o.note?`<div class="tk-note">${escapeHtml(o.note)}</div>`:''}
+    <div class="tk-foot"><span>${escapeHtml(o.pays?Object.keys(o.pays).join(' + '):o.payment||'')}</span><b>${cur(o.total)}</b></div>
+  </div>`;
+}
+function ticketSheet(evId, dayId, oid){
+  const day=liveDay(evId,dayId), o=day&&(day.orders||[]).find(x=>x.id===oid); if(!o) return;
+  const s=openSheet('Ticket', `${ticketHTML(day,o,true)}
+    <div class="row" style="gap:8px;margin-top:14px"><button class="btn grow" id="tk-print">${ic('ticket')} Print</button><button class="btn go grow" id="tk-done">Done</button></div>
+    <p class="small mute" style="margin:10px 0 0">The customer can take a photo of this, or print it if a printer is connected to this device.</p>`);
+  s.querySelector('#tk-done').onclick=closeSheet;
+  s.querySelector('#tk-print').onclick=()=>printTicket(day,o);
+}
+function printTicket(day,o){
+  let p=document.getElementById('printarea'); if(!p){ p=document.createElement('div'); p.id='printarea'; document.body.appendChild(p); }
+  p.innerHTML=ticketHTML(day,o,false)+`<div class="tk-cut"></div>`+ticketHTML(day,o,false);
+  document.body.classList.add('printing'); setTimeout(()=>{ window.print(); setTimeout(()=>document.body.classList.remove('printing'),500); },50);
+}
+// Full-screen board for whoever is plating: every waiting and ready ticket, big enough to read from a step back.
+let BOARD=null;
+function openBoard(evId, dayId){ BOARD={evId,dayId}; drawBoard(); }
+function closeBoard(){ BOARD=null; const b=document.getElementById('tboard'); if(b) b.remove(); document.body.style.overflow=''; }
+function drawBoard(){
+  if(!BOARD) return; const day=liveDay(BOARD.evId,BOARD.dayId); if(!day){ closeBoard(); return; }
+  let el=document.getElementById('tboard'); if(!el){ el=document.createElement('div'); el.id='tboard'; document.body.appendChild(el); document.body.style.overflow='hidden'; }
+  const os=(day.orders||[]).filter(o=>o.status==='waiting'||o.status==='ready').sort((a,b)=>a.time>b.time?1:-1);
+  const w=os.filter(o=>o.status==='waiting'), r=os.filter(o=>o.status==='ready');
+  el.innerHTML=`<div class="tb-head"><b>Ticket board</b><span class="mute">${w.length} waiting · ${r.length} ready</span><span class="grow"></span><button class="btn" id="tb-close">${ic('x')} Close</button></div>
+    <div class="tb-cols"><div><p class="eyebrow">Waiting</p><div class="tb-grid">${w.map(o=>`<div class="tb-t">${ticketHTML(day,o,true)}<div class="row" style="gap:8px;margin-top:10px"><span class="since small ${mins(o.time)>=15?'late':''}" data-since="${o.time}">${mins(o.time)} min</span><span class="grow"></span><button class="btn go" data-bready="${o.id}">Ready</button></div></div>`).join('')||'<p class="mute">No tickets waiting.</p>'}</div></div>
+    <div><p class="eyebrow">Ready for pickup</p><div class="tb-grid">${r.map(o=>`<div class="tb-t rdy">${ticketHTML(day,o,true)}<div class="row" style="gap:8px;margin-top:10px"><button class="btn" data-bback="${o.id}">Back</button><span class="grow"></span><button class="btn go" data-bhand="${o.id}">Handed over</button></div></div>`).join('')||'<p class="mute">Nothing ready yet.</p>'}</div></div></div>`;
+  el.querySelector('#tb-close').onclick=closeBoard;
+  const find=id=>(liveDay(BOARD.evId,BOARD.dayId).orders||[]).find(o=>o.id===id);
+  const act=async(id,f,msg)=>{ const o=find(id); if(!o) return; f(o); if(msg) showToast(msg(o)); drawBoard(); render(); await saveData(); drawBoard(); };
+  el.querySelectorAll('[data-bready]').forEach(b=>b.onclick=()=>act(b.dataset.bready,o=>{o.status='ready';o.readyAt=new Date().toISOString();},o=>`Call #${o.no}${o.name?' · '+o.name:''}`));
+  el.querySelectorAll('[data-bback]').forEach(b=>b.onclick=()=>act(b.dataset.bback,o=>{o.status='waiting';delete o.readyAt;}));
+  el.querySelectorAll('[data-bhand]').forEach(b=>b.onclick=()=>{ const cfg=posCfg();
+    if(cfg.check.on && !confirm((cfg.check.text||'Check the order before handing it over.')+'\n\nChecked?')) return;
+    act(b.dataset.bhand,o=>{o.status='done';o.doneAt=new Date().toISOString(); if(cfg.check.on) o.checked=true;},o=>`Order #${o.no} handed over`); });
+}
+
+/* ----- cash drawer ----- */
+function drawerCalc(day){
+  const d=day.drawer||{}, float=Number(d.float)||0;
+  const cashSales=r2((day.entries||[]).reduce((s,e)=>s+(Number(linePays(e).Cash)||0),0));
+  const moves=day.cashMoves||[], ins=r2(moves.filter(m=>m.type==='in').reduce((s,m)=>s+(Number(m.amount)||0),0)), outs=r2(moves.filter(m=>m.type==='out').reduce((s,m)=>s+(Number(m.amount)||0),0));
+  const cashIds=new Set(mAccounts().filter(a=>a.group==='cash').map(a=>a.id));
+  const paidCash=r2((day.expenses||[]).filter(x=>x.paidFrom && cashIds.has(x.paidFrom)).reduce((s,x)=>s+(Number(x.amount)||0),0));
+  const expected=r2(float+cashSales+ins-outs-paidCash), counted=d.counted!==undefined&&d.counted!==''?Number(d.counted):null;
+  return {float,cashSales,ins,outs,paidCash,expected,counted,diff:counted===null?null:r2(counted-expected),started:d.float!==undefined&&d.float!==''};
+}
+function drawerHTML(day){
+  const c=drawerCalc(day);
+  return `<div class="card drawer"><div class="row"><h2 class="grow" style="margin:0;font-size:18px">Cash drawer</h2>${c.started?`<span class="small mute">Expected now</span>`:''}</div>
+    ${c.started?`<b class="num" style="display:block;font-size:34px;letter-spacing:-.045em;margin:2px 0 8px;text-align:right">${cur(c.expected)}</b>`:''}
+    <label class="field"><span>Starting cash (float)</span><input id="dr-float" type="text" inputmode="decimal" value="${(day.drawer&&day.drawer.float)??''}" placeholder="e.g. 2000"></label>
+    <div class="tablewrap"><table>
+      <tr><td>Starting cash</td><td class="num">${cur(c.float)}</td></tr>
+      <tr><td>Cash sales</td><td class="num">+${cur(c.cashSales)}</td></tr>
+      ${c.ins?`<tr><td>Cash added</td><td class="num">+${cur(c.ins)}</td></tr>`:''}
+      ${c.outs?`<tr><td>Cash taken out</td><td class="num">−${cur(c.outs)}</td></tr>`:''}
+      ${c.paidCash?`<tr><td>Expenses paid from cash</td><td class="num">−${cur(c.paidCash)}</td></tr>`:''}
+      <tr><td style="font-weight:800">Should be in the drawer</td><td class="num" style="font-weight:800">${cur(c.expected)}</td></tr>
+    </table></div>
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-move="in">${ic('plus')} Add cash</button><button class="btn grow" data-move="out">Take cash out</button></div>
+    ${(day.cashMoves||[]).length?`<div class="list" style="margin-top:8px">${day.cashMoves.slice().reverse().map(m=>`<div class="item"><span class="grow">${m.type==='in'?'Added':'Taken out'}${m.note?' · '+escapeHtml(m.note):''}<span class="small mute" style="display:block">${new Date(m.time).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'})}</span></span><b class="num">${m.type==='in'?'+':'−'}${cur(m.amount)}</b><button class="round soft" data-delmove="${m.id}" aria-label="Remove">${ic('x')}</button></div>`).join('')}</div>`:''}
+    <label class="field" style="margin-top:14px"><span>Counted at close</span><input id="dr-count" type="text" inputmode="decimal" value="${c.counted??''}" placeholder="Count the drawer and enter the total"></label>
+    ${c.diff!==null?`<p class="drdiff ${Math.abs(c.diff)<0.005?'ok':c.diff>0?'over':'short'}">${Math.abs(c.diff)<0.005?'Drawer matches':c.diff>0?`Over by ${cur(c.diff)}`:`Short by ${cur(-c.diff)}`}</p>`:''}
+    <p class="small mute" style="margin:8px 0 0">Adding or taking out cash here only changes the drawer count, not Money.</p>
+  </div>`;
+}
+function wireDrawer(main, day0){
+  const evId=state.currentEventId, dayId=day0.id, D=()=>liveDay(evId,dayId);
+  const num=v=>v.replace(/[^\d.]/g,'');
+  const f=main.querySelector('#dr-float'); if(f) f.onchange=async()=>{ const day=D(); day.drawer=Object.assign({},day.drawer||{}, {float:num(f.value)}); render(); await saveData(); };
+  const k=main.querySelector('#dr-count'); if(k) k.onchange=async()=>{ const day=D(); day.drawer=Object.assign({},day.drawer||{}, {counted:num(k.value), countedAt:new Date().toISOString()}); render(); await saveData(); };
+  main.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{ const t=b.dataset.move;
+    const s=openSheet(t==='in'?'Add cash to the drawer':'Take cash out', `<label class="field"><span>Amount</span><input id="mv-amt" type="text" inputmode="decimal" placeholder="₱"></label>
+      <label class="field"><span>Note</span><input id="mv-note" type="text" placeholder="${t==='in'?'e.g. more coins for change':'e.g. moved to the safe'}"></label><button class="btn go" id="mv-go" style="width:100%">Save</button>`);
+    setTimeout(()=>s.querySelector('#mv-amt').focus(),50);
+    s.querySelector('#mv-go').onclick=async()=>{ const a=Number(num(s.querySelector('#mv-amt').value)); if(!a){ showToast('Enter an amount'); return; }
+      const day=D(); (day.cashMoves=day.cashMoves||[]).push({id:uid('cash'), type:t, amount:a, note:s.querySelector('#mv-note').value.trim(), time:new Date().toISOString()}); closeSheet(); render(); await saveData(); }; });
+  main.querySelectorAll('[data-delmove]').forEach(b=>b.onclick=async()=>{ const day=D(); day.cashMoves=day.cashMoves.filter(m=>m.id!==b.dataset.delmove); render(); await saveData(); });
+}
+
+/* ----- end-of-day report ----- */
+function reportData(day){
+  const E=day.entries||[], orders=(day.orders||[]).filter(o=>o.status!=='void');
+  const gross=r2(E.reduce((s,e)=>s+lineGross(e),0)), disc=r2(E.reduce((s,e)=>s+(Number(e.disc)||0),0)), net=r2(gross-disc);
+  const items=E.reduce((s,e)=>s+(e.qty||1),0);
+  const nOrders=orders.length + E.filter(e=>!e.orderId).length;
+  const byPay={}; E.forEach(e=>Object.entries(linePays(e)).forEach(([p,v])=>byPay[p]=r2((byPay[p]||0)+Number(v))));
+  const byItem={}; E.forEach(e=>{ const k=e.product; byItem[k]=byItem[k]||{q:0,r:0}; byItem[k].q+=(e.qty||1); byItem[k].r=r2(byItem[k].r+lineNet(e)); });
+  const byHour={}; E.forEach(e=>{ if(!e.time) return; const h=new Date(e.time).getHours(); byHour[h]=r2((byHour[h]||0)+lineNet(e)); });
+  const voids=day.voids||[], voidTotal=r2(voids.reduce((s,v)=>s+(Number(v.total)||0),0));
+  const discounted=orders.filter(o=>o.disc), sp=orders.filter(o=>o.disc&&(o.disc.type==='senior'||o.disc.type==='pwd'));
+  const readyW=orders.filter(o=>o.readyAt).map(o=>mins(o.time,o.readyAt)), doneW=orders.filter(o=>o.doneAt).map(o=>mins(o.time,o.doneAt));
+  const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+  return {gross,disc,net,items,nOrders,avgOrder:nOrders?r2(net/nOrders):0,byPay,byItem,byHour,voids,voidTotal,discounted,sp,avgReady:avg(readyW),avgDone:avg(doneW),maxDone:doneW.length?Math.max(...doneW):null,drawer:drawerCalc(day)};
+}
+function reportBodyHTML(ev, day){
+  const R=reportData(day), hrs=Object.keys(R.byHour).map(Number).sort((a,b)=>a-b), top=Math.max(1,...Object.values(R.byHour));
+  const hl=h=>{ const d=new Date(); d.setHours(h,0,0,0); return d.toLocaleTimeString('en-PH',{hour:'numeric'}); };
+  return `
+    <p class="small mute" style="margin-top:0">${escapeHtml(ev.name)} · ${escapeHtml(day.label||'')} · ${dayDate(day)?dayName(dayDate(day)):''}</p>
+    <div class="rgrid"><div><span class="small">Net sales</span><b class="num">${cur(R.net)}</b></div><div><span class="small">Orders</span><b class="num">${R.nOrders}</b></div><div><span class="small">Items</span><b class="num">${R.items}</b></div><div><span class="small">Average order</span><b class="num">${cur(R.avgOrder)}</b></div></div>
+    <div class="tablewrap" style="margin-top:12px"><table>
+      <tr><td>Sales before discounts</td><td class="num">${cur(R.gross)}</td></tr>
+      <tr><td>Discounts</td><td class="num">−${cur(R.disc)}</td></tr>
+      <tr><td style="font-weight:800">Net sales</td><td class="num" style="font-weight:800">${cur(R.net)}</td></tr>
+      ${R.voids.length?`<tr><td>Voided (not counted)</td><td class="num">${R.voids.length} · ${cur(R.voidTotal)}</td></tr>`:''}
+    </table></div>
+    <p class="eyebrow" style="margin-top:18px">By payment</p>
+    <div class="tablewrap"><table>${Object.entries(R.byPay).sort((a,b)=>b[1]-a[1]).map(([p,v])=>`<tr><td>${escapeHtml(p)}</td><td class="num">${cur(v)}</td></tr>`).join('')||'<tr><td class="mute">No sales yet</td><td></td></tr>'}</table></div>
+    <p class="eyebrow" style="margin-top:18px">By item</p>
+    <div class="tablewrap"><table><tr><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Sales</th></tr>${Object.entries(R.byItem).sort((a,b)=>b[1].q-a[1].q).map(([k,v])=>`<tr><td>${escapeHtml(productLabel(k))}</td><td class="num">${v.q}</td><td class="num">${cur(v.r)}</td></tr>`).join('')}</table></div>
+    ${hrs.length?`<p class="eyebrow" style="margin-top:18px">By hour</p><div class="hours">${hrs.map(h=>`<div class="hr"><span class="small">${hl(h)}</span><span class="bar"><i style="width:${Math.max(3,R.byHour[h]/top*100)}%"></i></span><b class="num small">${cur(R.byHour[h])}</b></div>`).join('')}</div>`:''}
+    ${R.avgDone!==null||R.avgReady!==null?`<p class="eyebrow" style="margin-top:18px">Wait times</p><div class="tablewrap"><table>
+      ${R.avgReady!==null?`<tr><td>Order to ready, average</td><td class="num">${R.avgReady} min</td></tr>`:''}
+      ${R.avgDone!==null?`<tr><td>Order to handed over, average</td><td class="num">${R.avgDone} min</td></tr><tr><td>Longest wait</td><td class="num">${R.maxDone} min</td></tr>`:''}</table></div>`:''}
+    ${R.drawer.started?`<p class="eyebrow" style="margin-top:18px">Cash drawer</p><div class="tablewrap"><table>
+      <tr><td>Should be in the drawer</td><td class="num">${cur(R.drawer.expected)}</td></tr>
+      <tr><td>Counted</td><td class="num">${R.drawer.counted===null?'Not counted yet':cur(R.drawer.counted)}</td></tr>
+      ${R.drawer.diff!==null?`<tr><td style="font-weight:800">${Math.abs(R.drawer.diff)<0.005?'Matches':R.drawer.diff>0?'Over':'Short'}</td><td class="num" style="font-weight:800">${cur(Math.abs(R.drawer.diff))}</td></tr>`:''}</table></div>`:''}
+    ${R.voids.length?`<p class="eyebrow" style="margin-top:18px">Voids</p><div class="tablewrap"><table>${R.voids.map(v=>`<tr><td>${v.orderNo?'#'+v.orderNo+' · ':''}${escapeHtml(v.reason)}</td><td class="num">${cur(v.total)}</td></tr>`).join('')}</table></div>`:''}
+    ${R.discounted.length?`<p class="eyebrow" style="margin-top:18px">Discounts given</p><div class="tablewrap"><table>${R.discounted.map(o=>`<tr><td>#${o.no} · ${escapeHtml(o.disc.label)}${o.disc.name?`<span class="small mute" style="display:block">${escapeHtml(o.disc.name)} · ID ${escapeHtml(o.disc.idNo||'')}</span>`:''}</td><td class="num">−${cur(o.disc.amount)}</td></tr>`).join('')}</table></div>`:''}
+`;
+}
+function reportSheet(ev, day){
+  const R=reportData(day);
+  const s=openSheet('End-of-day report', reportBodyHTML(ev,day)+`<button class="btn go" id="rp-copy" style="width:100%;margin-top:18px">Copy summary</button>`);
+  s.querySelector('#rp-copy').onclick=async()=>{
+    const lines=[`BeefX · ${ev.name} · ${day.label||''}${dayDate(day)?' ('+dayDate(day)+')':''}`, `Net sales: ${cur(R.net)} · ${R.nOrders} orders · ${R.items} items · avg ${cur(R.avgOrder)}`,
+      R.disc?`Discounts: ${cur(R.disc)}`:'', R.voids.length?`Voids: ${R.voids.length} (${cur(R.voidTotal)})`:'',
+      'By payment: '+Object.entries(R.byPay).map(([p,v])=>`${p} ${cur(v)}`).join(', '),
+      'Top items: '+Object.entries(R.byItem).sort((a,b)=>b[1].q-a[1].q).slice(0,6).map(([k,v])=>`${productLabel(k)} ${v.q}`).join(', '),
+      R.drawer.started?`Drawer: expected ${cur(R.drawer.expected)}${R.drawer.counted!==null?`, counted ${cur(R.drawer.counted)} (${Math.abs(R.drawer.diff)<0.005?'matches':R.drawer.diff>0?'over '+cur(R.drawer.diff):'short '+cur(-R.drawer.diff)})`:''}`:'',
+      R.avgDone!==null?`Average wait: ${R.avgDone} min`:''].filter(Boolean).join('\n');
+    try{ await navigator.clipboard.writeText(lines); showToast('Summary copied'); }catch(e){ showToast('Could not copy on this browser'); }
+  };
+}
+// keep the waiting minutes fresh without redrawing the page (nothing is fetched)
+setInterval(()=>document.querySelectorAll('.since[data-since]').forEach(el=>{ const m=mins(el.dataset.since); el.textContent=(el.textContent.startsWith('ready')?'ready ':'')+m+' min'; el.classList.toggle('late', m>=15); }), 30000);
+
+/* ===================== INVENTORY: commissary (home) + pop-up day stock ===================== */
+// Commissary = everything at home. Its count is worked out from records, never typed over:
+//   purchases received + prep batches made − prep batches used − stock packed for pop-ups
+//   + leftovers returned from pop-ups + your count corrections.
+// Pop-up day stock = what was packed for that day (day.allocations), minus what the sales used
+// (from each menu item's booth recipe), minus waste (day.waste), minus leftovers sent home (day.returns).
+// Settings live in state.moneySettings.inv (a map that already syncs to the Sheet):
+//   booth: {product: [{item, qty}]}   what one of each menu item uses at the booth
+//   kit:   [{item, qty}]              your usual packing list
+//   cats:  {item: category}
+const inv = () => { const s=state.moneySettings=state.moneySettings||{}; s.inv=s.inv||{}; return s.inv; };
+// Earlier versions named two patty items differently from the ones in your stock list.
+const ITEM_RENAME = {'BeefX Bacon Patties (Siga)':'BeefX Bacon Patties','BeefX Longganisa Patties (Bongga)':'BeefX Longganisa Patties'};
+const realItem = n => ITEM_RENAME[n] || n;
+// Raw ingredients that are already inside a finished patty, so they are not used again at the booth.
+const INSIDE_PATTY = new Set(['Ground Beef','Bacon Bits','Longganisa Bits','CDO Sisig Meat','Monterey Sisig','Iodized Salt','Black Pepper - Ground']);
+const isPattyItem = n => /patt/i.test(n||'');
+function iv_unitOf(n){ return itemCfg(n).unit||''; }
+const isCountUnit = u => /^(pc|pcs|pack|box)$/i.test(u||'');
+function stepFor(n){ return isCountUnit(iv_unitOf(n)) ? 1 : 50; }
+function qfmt(v,n){ const u=iv_unitOf(n); const r=Math.round((Number(v)||0)*100)/100; return r.toLocaleString('en-PH')+' '+u; }
+
+/* ----- booth recipes: what one menu item uses at the booth ----- */
+function defaultBooth(product){
+  const out=[]; const p=PATTY_FOR_PRODUCT[product]; if(p) out.push({item:realItem(p), qty:1});
+  getAllItems().forEach(it=>{ if(INSIDE_PATTY.has(it.name)) return; const q=getPortion(it.name, product); if(q>0) out.push({item:it.name, qty:Math.round(q*100)/100}); });
+  return out;
+}
+function boothFor(base){ const b=inv().booth; return (b && Array.isArray(b[base])) ? b[base] : defaultBooth(base); }
+function boothBases(){ return PRODUCT_DEFS.filter(p=>p.sellable).map(p=>p.name); }
+function swapTo(v){ return typeof v==='string' ? {to:v, at:''} : v; }
+function swapOf(day, item, time){
+  const sw=(day&&day.swaps)||{}; let it=item, n=0;
+  while(sw[it] && n++<6){ const s2=swapTo(sw[it]); if(time!==undefined && s2.at && (time||'')<s2.at) break; it=s2.to; }
+  return it;
+}
+function dayUse(day){
+  const use={};
+  (day.entries||[]).forEach(e=>{ const q=e.qty||1; expandForDeduction(e.product).forEach(base=>boothFor(base).forEach(r=>{ const it=swapOf(day, realItem(r.item), e.time||''); use[it]=(use[it]||0)+(Number(r.qty)||0)*q; })); });
+  return use;
+}
+const sumBy = (list,item) => (list||[]).filter(a=>realItem(a.item)===item).reduce((s,a)=>s+(Number(a.qty)||0),0);
+function dayKit(day){
+  const use=dayUse(day), items=[...new Set([].concat(day.allocations||[], day.returns||[], day.waste||[]).map(a=>realItem(a.item)))];
+  return items.map(item=>{ const brought=sumBy(day.allocations,item), used=use[item]||0, waste=sumBy(day.waste,item), returned=sumBy(day.returns,item);
+    return {item, brought, used, waste, returned, left:Math.round((brought-used-waste-returned)*100)/100}; });
+}
+// Stock of an item at pop-up days that have not been closed yet (still out of the house).
+function outAtPopups(item){
+  let n=0; (state.popupEvents||[]).forEach(ev=>(ev.days||[]).forEach(d=>{ if(d.kitClosed) return; const k=dayKit(d).find(x=>x.item===item); if(k && k.left>0) n+=k.left; })); return n;
+}
+
+/* ----- patties left, for the POS buttons ----- */
+function pattiesLeft(day, product){
+  const kit=dayKit(day); if(!kit.length) return null;
+  const cart=cartFor(day.id); const reserved={};
+  cart.lines.forEach(l=>expandForDeduction(l.product).forEach(base=>boothFor(base).forEach(r=>{ const it=swapOf(day, realItem(r.item)); if(isPattyItem(it)) reserved[it]=(reserved[it]||0)+(Number(r.qty)||0)*l.qty; })));
+  let best=null;
+  expandForDeduction(product).forEach(base=>boothFor(base).forEach(r=>{ const it=swapOf(day, realItem(r.item)); if(!isPattyItem(it)) return; const k=kit.find(x=>x.item===it); if(!k) return;
+    const n=Math.floor(((k.left-(reserved[it]||0))+1e-9)/(Number(r.qty)||1)); best = best===null ? n : Math.min(best,n); }));
+  return best;
+}
+function posCounts(dayId){
+  const day=liveDay(state.currentEventId, dayId); if(!day) return;
+  document.querySelectorAll('.prodbtn').forEach(b=>{ const n=pattiesLeft(day, b.dataset.prod); let s=b.querySelector('.pleft');
+    if(n===null){ if(s) s.remove(); b.classList.remove('soldout'); return; }
+    if(!s){ s=document.createElement('span'); s.className='pleft'; (b.querySelector('.pname')||b).parentNode.appendChild(s); }
+    s.textContent = n<=0 ? 'Sold out' : n+' left'; s.classList.toggle('low', n>0 && n<=5); b.classList.toggle('soldout', n<=0); });
+}
+
+/* ----- categories ----- */
+const INV_CATS = ['Patties','Proteins','Produce','Cheese & dairy','Sauces','Buns','Fries & sides','Condiments & seasoning','Packaging','Supplies','Other'];
+function guessCat(n){ const s=n.toLowerCase();
+  if(/patt/.test(s)) return 'Patties';
+  if(/beef|bacon|longganisa|sisig meat|monterey|egg/.test(s)) return 'Proteins';
+  if(/lettuce|onion|kalamansi|basil|tomato|garlic/.test(s)) return 'Produce';
+  if(/cheese|mozarella|mozzarella|che vital|arla|butter|milk/.test(s)) return 'Cheese & dairy';
+  if(/sauce|aioli|mayo|gravy|ketchup|mustard/.test(s)) return /ketchup|mustard|gravy/.test(s)?'Condiments & seasoning':'Sauces';
+  if(/bun/.test(s)) return 'Buns';
+  if(/fries|aviko|rice|chicharon/.test(s)) return 'Fries & sides';
+  if(/salt|pepper|knorr|vinegar|oil|seasoning/.test(s)) return 'Condiments & seasoning';
+  if(/box|wrapper|carrier|container|cup|sticker|napkin|fork|spork|clamshell|bag/.test(s)) return 'Packaging';
+  if(/glove/.test(s)) return 'Supplies';
+  return 'Other'; }
+const invCat = n => (inv().cats||{})[n] || guessCat(n);
+
+/* ----- commissary page ----- */
+const invUI={ q:'', cat:'All', showArch:false };
+function renderInventory(main){
+  const items=activeItems(), reorders=reorderList();
+  const shown=items.filter(i=>(invUI.cat==='All'||invCat(i.name)===invUI.cat) && (!invUI.q || i.name.toLowerCase().includes(invUI.q.toLowerCase())));
+  const cats=INV_CATS.filter(c=>items.some(i=>invCat(i.name)===c));
+  const arch=getAllItems().filter(i=>isArchived(i.name));
+  main.innerHTML=`<div class="pagetop"><h1>Stock</h1><p class="mute" style="margin:2px 0 0">Commissary · everything at home</p></div>
+    <p class="eyebrow" style="margin-top:16px">Prep</p><div class="prepduo">${prepBubbles()}</div>
+    ${reorders.length?`<div class="alert sun" style="margin-top:14px"><span class="grow">${reorders.length} item${reorders.length===1?'':'s'} to reorder<span class="small" style="display:block;font-weight:400">${reorders.map(i=>escapeHtml(i.name)).join(', ')}</span></span></div>`:''}
+    <div class="invtools"><button class="btn" id="iv-count">${ic('edit')} Count stock</button><button class="btn" id="iv-kit">${ic('box')} Packing list</button><button class="btn" id="iv-booth">${ic('burger')} Booth recipes</button><button class="btn go" id="iv-add">${ic('plus')} Add item</button></div>
+    <input id="iv-q" type="search" placeholder="Search stock" value="${escapeHtml(invUI.q)}" style="margin-top:14px">
+    <div class="chips" style="margin-top:10px">${['All',...cats].map(c=>`<button data-cat="${escapeHtml(c)}" class="${invUI.cat===c?'on':''}">${escapeHtml(c)}</button>`).join('')}</div>
+    <div id="iv-list">${invListHTML(shown, cats)}</div>
+    ${arch.length?`<button class="link" id="iv-arch" style="margin-top:18px">${invUI.showArch?'Hide':'Show'} archived items (${arch.length})</button>
+      ${invUI.showArch?`<div class="list" style="margin-top:8px">${arch.map(i=>`<div class="item" style="opacity:.7"><span class="grow">${escapeHtml(i.name)}</span><button class="btn small" data-unarch="${escapeHtml(i.name)}">Bring back</button></div>`).join('')}</div>`:''}`:''}`;
+  main.querySelectorAll("[data-goto]").forEach(x=>x.onclick=()=>{ state.view=x.dataset.goto; render(); scrollTo(0,0); });
+  const q=main.querySelector('#iv-q'); q.oninput=()=>{ invUI.q=q.value; const sh=activeItems().filter(i=>(invUI.cat==='All'||invCat(i.name)===invUI.cat) && (!invUI.q||i.name.toLowerCase().includes(invUI.q.toLowerCase()))); main.querySelector('#iv-list').innerHTML=invListHTML(sh,cats); wireInvRows(main); };
+  main.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{ invUI.cat=b.dataset.cat; render(); });
+  main.querySelector('#iv-count').onclick=()=>countSheet();
+  main.querySelector('#iv-kit').onclick=()=>kitTemplateSheet();
+  main.querySelector('#iv-booth').onclick=()=>boothListSheet();
+  main.querySelector('#iv-add').onclick=()=>addItemSheet();
+  const ar=main.querySelector('#iv-arch'); if(ar) ar.onclick=()=>{ invUI.showArch=!invUI.showArch; render(); };
+  main.querySelectorAll('[data-unarch]').forEach(b=>b.onclick=async()=>{ delete state.itemArchived[b.dataset.unarch]; render(); await saveData(); });
+  wireInvRows(main);
+}
+function invListHTML(shown, cats){
+  if(!shown.length) return '<p class="mute" style="padding:14px 2px">Nothing matches.</p>';
+  return cats.filter(c=>shown.some(i=>invCat(i.name)===c)).map(c=>`<p class="eyebrow" style="margin:20px 0 8px">${escapeHtml(c)}</p><div class="invgrid">${shown.filter(i=>invCat(i.name)===c).map(i=>{
+    const st=currentStock(i.name), th=itemThreshold(i.name), low=th>0&&st<=th, out=outAtPopups(i.name);
+    return `<button class="invrow ${low?'low':''} ${st<0?'neg':''}" data-item="${escapeHtml(i.name)}"><span class="grow"><b>${escapeHtml(i.name)}</b><span class="small mute" style="display:block">${low?'<span class="lowtag">Reorder</span> ':''}${th>0?'reorder at '+qfmt(th,i.name):''}${out>0?`${th>0?' · ':''}${qfmt(out,i.name)} at a pop-up`:''}</span></span><b class="num invq">${qfmt(st,i.name)}</b></button>`; }).join('')}</div>`).join('');
+}
+function wireInvRows(main){ main.querySelectorAll('.invrow').forEach(b=>b.onclick=()=>invItemSheet(b.dataset.item)); }
+function setOnHand(name, counted){
+  const adj=itemManualAdjustment(name), auto=currentStock(name)-adj;
+  state.itemOverrides[name]=Object.assign({}, state.itemOverrides[name]||{}, {manualAdjustment: Math.round((counted-auto)*1000)/1000});
+}
+function invItemSheet(name){
+  const cfg=itemCfg(name), st=currentStock(name), adj=itemManualAdjustment(name), out=outAtPopups(name), custom=customOnly().some(i=>i.name===name);
+  const s=openSheet(name, `
+    <div class="rgrid"><div><span class="small">At home</span><b class="num">${qfmt(st,name)}</b></div><div><span class="small">At a pop-up now</span><b class="num">${qfmt(out,name)}</b></div></div>
+    <label class="field" style="margin-top:14px"><span>Set what you have at home (${escapeHtml(cfg.unit)})</span><input id="ii-count" type="text" inputmode="decimal" placeholder="After a count, e.g. ${Math.max(0,Math.round(st))}"></label>
+    <label class="field"><span>Reorder when at or below (${escapeHtml(cfg.unit)})</span><input id="ii-th" type="text" inputmode="decimal" value="${itemThreshold(name)||''}" placeholder="Leave empty for no alert"></label>
+    <label class="field"><span>Category</span><select id="ii-cat">${INV_CATS.map(c=>`<option ${invCat(name)===c?'selected':''}>${c}</option>`).join('')}</select></label>
+    <p class="small mute">Corrections from counts so far: ${adj>=0?'+':''}${qfmt(adj,name)}. Price, package size and unit are set in Costing.</p>
+    <div class="stick"><button class="btn go" id="ii-save">Save</button></div>
+    <div class="row" style="gap:8px;margin-top:6px"><button class="btn grow" id="ii-arch">Archive</button>${custom?`<button class="btn bad grow" id="ii-del">Delete item</button>`:''}</div>`);
+  s.querySelector('#ii-save').onclick=async()=>{
+    const c=s.querySelector('#ii-count').value.trim(), th=s.querySelector('#ii-th').value.trim();
+    if(c!=='') setOnHand(name, Number(c.replace(/[^\d.-]/g,''))||0);
+    state.itemOverrides[name]=Object.assign({}, state.itemOverrides[name]||{}, {threshold: Number(th)||0});
+    const I=inv(); I.cats=Object.assign({}, I.cats||{}, {[name]: s.querySelector('#ii-cat').value});
+    closeSheet(); render(); showToast('Saved'); await saveData(); };
+  s.querySelector('#ii-arch').onclick=async()=>{ state.itemArchived[name]=true; closeSheet(); render(); showToast('Archived '+name); await saveData(); };
+  const d=s.querySelector('#ii-del'); if(d) d.onclick=async()=>{ if(!confirm('Delete '+name+'? Its history stays in past records.')) return; state.customItems=state.customItems.filter(i=>i.name!==name); closeSheet(); render(); await saveData(); };
+}
+function addItemSheet(){
+  const s=openSheet('Add a stock item', `
+    <label class="field"><span>Name</span><input id="ai-name" type="text" placeholder="e.g. Che Vital Quick Melt"></label>
+    <div class="row" style="gap:8px"><label class="field grow"><span>Price (₱)</span><input id="ai-price" type="text" inputmode="decimal" placeholder="e.g. 390"></label>
+      <label class="field grow"><span>Package size</span><input id="ai-amt" type="text" inputmode="decimal" placeholder="e.g. 72"></label>
+      <label class="field" style="width:96px"><span>Unit</span><select id="ai-unit">${['pcs','g','kg','mL','L','pack','box'].map(u=>`<option>${u}</option>`).join('')}</select></label></div>
+    <label class="field"><span>Category</span><select id="ai-cat">${INV_CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
+    <label class="field"><span>Have at home now (optional)</span><input id="ai-have" type="text" inputmode="decimal" placeholder="e.g. 144"></label>
+    <div class="stick"><button class="btn go" id="ai-go">Add item</button></div>`);
+  const nm=s.querySelector('#ai-name'); nm.oninput=()=>{ s.querySelector('#ai-cat').value=guessCat(nm.value||''); };
+  s.querySelector('#ai-go').onclick=async()=>{
+    const name=nm.value.trim(); if(!name){ showToast('Add a name'); return; }
+    if(getAllItems().some(i=>i.name.toLowerCase()===name.toLowerCase())){ showToast('That item already exists'); return; }
+    state.customItems.push({name, price:Number(s.querySelector('#ai-price').value)||0, amt:Number(s.querySelector('#ai-amt').value)||1, unit:s.querySelector('#ai-unit').value});
+    const I=inv(); I.cats=Object.assign({}, I.cats||{}, {[name]: s.querySelector('#ai-cat').value});
+    const have=s.querySelector('#ai-have').value.trim(); if(have!=='') setOnHand(name, Number(have)||0);
+    closeSheet(); render(); showToast('Added '+name); await saveData(); };
+}
+function countSheet(){
+  const items=activeItems().slice().sort((a,b)=>INV_CATS.indexOf(invCat(a.name))-INV_CATS.indexOf(invCat(b.name))||a.name.localeCompare(b.name));
+  const s=openSheet('Count stock', `<p class="small" style="margin-top:0">Type what you count at home. Leave an item empty to keep it as it is.</p>
+    ${INV_CATS.filter(c=>items.some(i=>invCat(i.name)===c)).map(c=>`<p class="eyebrow" style="margin:16px 0 6px">${c}</p>${items.filter(i=>invCat(i.name)===c).map(i=>`<div class="cntrow"><span class="grow">${escapeHtml(i.name)}<span class="small mute" style="display:block">app says ${qfmt(currentStock(i.name),i.name)}</span></span><input data-cnt="${escapeHtml(i.name)}" type="text" inputmode="decimal" placeholder="${escapeHtml(iv_unitOf(i.name))}"></div>`).join('')}`).join('')}
+    <div class="stick"><button class="btn go" id="cn-go">Save count</button></div>`);
+  s.querySelector('#cn-go').onclick=async()=>{ let n=0; s.querySelectorAll('[data-cnt]').forEach(inp=>{ const v=inp.value.trim(); if(v==='') return; setOnHand(inp.dataset.cnt, Number(v)||0); n++; });
+    closeSheet(); render(); showToast(n?`Updated ${n} item${n===1?'':'s'}`:'Nothing changed'); if(n) await saveData(); };
+}
+
+/* ----- item picker rows (used by packing lists and booth recipes) ----- */
+function itemOptions(sel){ return activeItems().slice().sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<option value="${escapeHtml(i.name)}" ${i.name===sel?'selected':''}>${escapeHtml(i.name)}</option>`).join(''); }
+function homeNote(item, already){ const h=currentStock(item)+(already||0); return `at home: ${qfmt(h,item)}${h<=0?' <span style="color:var(--amb)">· count may be off</span>':''}`; }
+function qtyRow(item, qty, attrs, extra){
+  return `<div class="qrow" ${attrs||''}><span class="grow"><b>${escapeHtml(item)}</b>${extra?`<span class="small mute" style="display:block">${extra}</span>`:''}</span>
+    <button class="round soft" data-dn aria-label="Less">−</button><input type="text" inputmode="decimal" value="${qty===''||qty===undefined?'':qty}" placeholder="0" class="qin"><span class="small mute qu">${escapeHtml(iv_unitOf(item))}</span><button class="round soft" data-up aria-label="More">+</button>
+    <button class="round soft" data-rm aria-label="Remove">${ic('x')}</button></div>`;
+}
+function wireQtyRows(root){
+  root.querySelectorAll('.qrow').forEach(r=>{ if(r.dataset.w) return; r.dataset.w=1; const inp=r.querySelector('.qin'), it=r.dataset.item, st=stepFor(it);
+    r.querySelector('[data-up]').onclick=()=>{ inp.value=Math.round(((Number(inp.value)||0)+st)*100)/100; };
+    r.querySelector('[data-dn]').onclick=()=>{ inp.value=Math.max(0,Math.round(((Number(inp.value)||0)-st)*100)/100); };
+    r.querySelector('[data-rm]').onclick=()=>r.remove(); });
+}
+function readQtyRows(root){ return [...root.querySelectorAll('.qrow')].map(r=>({item:r.dataset.item, qty:Number(r.querySelector('.qin').value)||0})); }
+function addRowControl(root, listSel, makeRow){
+  const sel=root.querySelector('.addsel'); root.querySelector('.addbtn').onclick=()=>{ const it=sel.value; if(!it) return;
+    if(root.querySelector(`${listSel} .qrow[data-item="${CSS.escape(it)}"]`)){ showToast('Already on the list'); return; }
+    root.querySelector(listSel).insertAdjacentHTML('beforeend', makeRow(it)); wireQtyRows(root); sel.value=''; };
+}
+
+/* ----- your usual packing list ----- */
+function kitDefault(){ const set=new Map(); boothBases().forEach(b=>boothFor(b).forEach(r=>{ const it=realItem(r.item); if(!isArchived(it)) set.set(it,''); })); return [...set].map(([item])=>({item,qty:''})); }
+function kitTemplateSheet(){
+  const k=(inv().kit&&inv().kit.length)?inv().kit:kitDefault();
+  const s=openSheet('Usual packing list', `<p class="small" style="margin-top:0">What you normally bring to a pop-up. Each day starts from this list, and you can change it that day.</p>
+    <div id="kt-list">${k.map(r=>qtyRow(r.item, r.qty, `data-item="${escapeHtml(r.item)}"`)).join('')}</div>
+    <div class="row" style="gap:8px;margin-top:10px"><select class="addsel grow"><option value="">Add an item…</option>${itemOptions()}</select><button class="btn addbtn">Add</button></div>
+    <div class="stick"><button class="btn go" id="kt-go">Save packing list</button></div>`);
+  wireQtyRows(s); addRowControl(s,'#kt-list',it=>qtyRow(it,'',`data-item="${escapeHtml(it)}"`));
+  s.querySelector('#kt-go').onclick=async()=>{ inv().kit=readQtyRows(s).map(r=>({item:r.item, qty:r.qty||''})); closeSheet(); showToast('Packing list saved'); await saveData(); };
+}
+
+/* ----- booth recipes ----- */
+function boothListSheet(){
+  const s=openSheet('Booth recipes', `<p class="small" style="margin-top:0">What one of each menu item takes from the pop-up stock. Meals use their burger and fries. These start from your Costing recipe; raw meat and seasoning are left out because they are already in the patties.</p>
+    <div class="list">${boothBases().map(b=>{ const r=boothFor(b); const warn=r.some(x=>isArchived(realItem(x.item))); return `<button class="item" data-bb="${escapeHtml(b)}"><span class="grow"><b>${escapeHtml(productLabel(b))}</b><span class="small mute" style="display:block">${r.slice(0,4).map(x=>escapeHtml(realItem(x.item))).join(', ')}${r.length>4?'…':''}</span>${warn?`<span class="small" style="display:block;color:var(--amb)">Uses an archived item · tap to swap it</span>`:''}</span>${ic('chev')}</button>`; }).join('')}</div>`);
+  s.querySelectorAll('[data-bb]').forEach(b=>b.onclick=()=>boothEditSheet(b.dataset.bb));
+}
+function boothEditSheet(base){
+  const r=boothFor(base);
+  const s=openSheet(productLabel(base), `<p class="small" style="margin-top:0">What one ${escapeHtml(productLabel(base))} uses at the booth.</p>
+    <div id="be-list">${r.map(x=>{ const it=realItem(x.item); return qtyRow(it, x.qty, `data-item="${escapeHtml(it)}"`, isArchived(it)?'<span style="color:var(--amb)">Archived item · <button class="link" data-swapin="'+escapeHtml(it)+'">swap it</button></span>':''); }).join('')}</div>
+    <div class="row" style="gap:8px;margin-top:10px"><select class="addsel grow"><option value="">Add an item…</option>${itemOptions()}</select><button class="btn addbtn">Add</button></div>
+    <div class="stick"><button class="btn go" id="be-go">Save</button></div>
+    <button class="link" id="be-reset" style="margin-top:8px">Reset to the Costing recipe</button>`);
+  wireQtyRows(s); addRowControl(s,'#be-list',it=>qtyRow(it,'',`data-item="${escapeHtml(it)}"`));
+  s.querySelectorAll('[data-swapin]').forEach(b=>b.onclick=()=>{ const from=b.dataset.swapin, row=b.closest('.qrow');
+    const pick=prompt('Swap "'+from+'" for which item? Type its exact name.\n\nActive items:\n'+activeItems().map(i=>i.name).join('\n'));
+    if(!pick) return; const to=activeItems().find(i=>i.name.toLowerCase()===pick.trim().toLowerCase()); if(!to){ showToast('No item with that name'); return; }
+    row.dataset.item=to.name; row.querySelector('b').textContent=to.name; row.querySelector('.qu').textContent=iv_unitOf(to.name); const sm=row.querySelector('.small.mute'); if(sm && sm.closest('.grow')) sm.remove(); });
+  s.querySelector('#be-go').onclick=async()=>{ const I=inv(); I.booth=Object.assign({}, I.booth||{}, {[base]: readQtyRows(s).filter(x=>x.qty>0)}); closeSheet(); showToast('Saved'); boothListSheet(); await saveData(); };
+  s.querySelector('#be-reset').onclick=async()=>{ const I=inv(); if(I.booth) delete I.booth[base]; closeSheet(); showToast('Back to the Costing recipe'); boothListSheet(); await saveData(); };
+}
+// Swap one item for another in every booth recipe and in the packing list, from now on.
+function swapEverywhere(from, to){
+  const I=inv(), b=Object.assign({}, I.booth||{});
+  boothBases().forEach(base=>{ const r=boothFor(base); if(r.some(x=>realItem(x.item)===from)) b[base]=r.map(x=>realItem(x.item)===from?{item:to,qty:x.qty}:x); });
+  I.booth=b; if(I.kit) I.kit=I.kit.map(x=>x.item===from?{item:to,qty:x.qty}:x);
+}
+
+/* ----- pop-up day stock (on the day page) ----- */
+function boothHTML(day){
+  const kit=dayKit(day);
+  if(!kit.length) return `<section class="card booth"><div class="row"><h2 class="grow" style="margin:0;font-size:18px">Booth stock</h2></div>
+    <p class="small" style="margin:6px 0 12px">Log what you packed for today. The app takes it out of the commissary, then counts it down as you sell.</p>
+    <button class="btn go" id="bk-pack" style="width:100%">${ic('box')} Pack for today</button></section>`;
+  const closed=!!day.kitClosed;
+  return `<section class="card booth"><div class="row"><h2 class="grow" style="margin:0;font-size:18px">Booth stock</h2>${closed?'<span class="small mute">Closed</span>':`<button class="link" id="bk-pack">Edit packed</button>`}</div>
+    ${closed?`<p class="small" style="margin:6px 0 10px">Leftovers went back to the commissary.</p>`:''}
+    <div class="bklist">${kit.sort((a,b)=>(isPattyItem(b.item)-isPattyItem(a.item))||a.item.localeCompare(b.item)).map(k=>{ const pct=k.brought>0?Math.max(0,Math.min(100,k.left/k.brought*100)):0, st=k.left<=0?'out':pct<=20?'low':'';
+      return `<button class="bkrow ${closed?'':st}" data-bk="${escapeHtml(k.item)}"><span class="grow"><b>${escapeHtml(k.item)}</b>${swapNote(day,k.item)}<span class="small mute" style="display:block">${closed?`brought ${qfmt(k.brought,k.item)} · used ${qfmt(k.used,k.item)} · returned ${qfmt(k.returned,k.item)}${k.waste?` · waste ${qfmt(k.waste,k.item)}`:''}`:`brought ${qfmt(k.brought,k.item)} · used ${qfmt(k.used,k.item)}${k.waste?` · waste ${qfmt(k.waste,k.item)}`:''}`}</span>${closed?'':`<span class="bkbar"><i style="width:${pct}%"></i></span>`}</span>
+        ${closed?'':`<b class="num bkleft">${qfmt(k.left,k.item)}</b>`}</button>`; }).join('')}</div>
+    ${closed?`<button class="btn" id="bk-reopen" style="width:100%;margin-top:12px">Reopen booth stock</button>`:`<div class="row" style="gap:8px;margin-top:12px"><button class="btn grow" id="bk-add">${ic('plus')} Add item</button><button class="btn go grow" id="bk-close">Close day</button></div>`}
+  </section>`;
+}
+function swapNote(day,item){ const from=Object.keys(day.swaps||{}).filter(k=>swapTo(day.swaps[k]).to===item); return from.length?`<span class="small" style="display:block;color:var(--amb)">used in place of ${from.map(escapeHtml).join(', ')}</span>`:''; }
+function wireBooth(main, day0){
+  const evId=state.currentEventId, dayId=day0.id, D=()=>liveDay(evId,dayId);
+  const p=main.querySelector('#bk-pack'); if(p) p.onclick=()=>packSheet(evId, dayId);
+  const a=main.querySelector('#bk-add'); if(a) a.onclick=()=>packSheet(evId, dayId, true);
+  const c=main.querySelector('#bk-close'); if(c) c.onclick=()=>closeDaySheet(evId, dayId);
+  const r=main.querySelector('#bk-reopen'); if(r) r.onclick=async()=>{ if(!confirm('Reopen booth stock? The leftovers sent back at close are taken out of the commissary again.')) return;
+    const d=D(); d.returns=(d.returns||[]).filter(x=>!x.closeId); d.waste=(d.waste||[]).filter(x=>!x.closeId); d.kitClosed=false; render(); await saveData(); };
+  main.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{ if(D().kitClosed) return; boothItemSheet(evId, dayId, b.dataset.bk); });
+}
+function packSheet(evId, dayId, addOnly){
+  const day=liveDay(evId,dayId), kit=dayKit(day), has=kit.length>0;
+  const base = has ? kit.map(k=>({item:k.item, qty:k.brought})) : ((inv().kit&&inv().kit.length)?inv().kit:kitDefault());
+  const s=openSheet(has?(addOnly?'Add to booth stock':'Edit what you packed'):'Pack for today', `
+    <p class="small" style="margin-top:0">${has?'Change how much you brought. The difference comes out of, or goes back to, the commissary.':'How much of each are you bringing? Empty means not bringing it. It comes out of the commissary.'}</p>
+    <div id="pk-list">${(addOnly?[]:base).map(r=>qtyRow(r.item, r.qty, `data-item="${escapeHtml(r.item)}"`, homeNote(r.item, has?sumBy(day.allocations,r.item):0))).join('')}</div>
+    <div class="row" style="gap:8px;margin-top:10px"><select class="addsel grow"><option value="">${addOnly?'Pick an item…':'Add an item…'}</option>${itemOptions()}</select><button class="btn addbtn">Add</button></div>
+    ${has?'':`<label class="row" style="gap:10px;margin-top:14px;cursor:pointer"><input type="checkbox" id="pk-save" style="width:22px;height:22px"><span>Save these amounts as my usual packing list</span></label>`}
+    <div class="stick"><button class="btn go" id="pk-go">${has?'Save':'Pack'}</button></div>`);
+  wireQtyRows(s); addRowControl(s,'#pk-list',it=>qtyRow(it,'',`data-item="${escapeHtml(it)}"`,homeNote(it)));
+  s.querySelector('#pk-go').onclick=async()=>{
+    const rows=readQtyRows(s), d=liveDay(evId,dayId); d.allocations=d.allocations||[];
+    rows.forEach(r=>{ const cur=sumBy(d.allocations,r.item);
+      if(addOnly){ if(r.qty>0) d.allocations.push({id:uid('alloc'), item:r.item, qty:r.qty}); return; }
+      if(Math.abs(cur-r.qty)<1e-9) return;
+      const keep=d.allocations.find(x=>realItem(x.item)===r.item);
+      d.allocations=d.allocations.filter(x=>realItem(x.item)!==r.item);
+      if(r.qty>0) d.allocations.push({id:keep?keep.id:uid('alloc'), item:r.item, qty:r.qty}); });
+    if(!addOnly && has){ const listed=new Set(rows.map(r=>r.item)); d.allocations=d.allocations.filter(x=>listed.has(realItem(x.item))); }
+    const sv=s.querySelector('#pk-save'); if(sv && sv.checked) inv().kit=rows.map(r=>({item:r.item, qty:r.qty||''}));
+    closeSheet(); render(); showToast(has?'Booth stock updated':'Packed · taken out of the commissary'); await saveData(); };
+}
+function boothItemSheet(evId, dayId, item){
+  const day=liveDay(evId,dayId), k=dayKit(day).find(x=>x.item===item); if(!k) return;
+  const from=Object.keys(day.swaps||{}).filter(x=>swapTo(day.swaps[x]).to===item);
+  const s=openSheet(item, `
+    <div class="rgrid"><div><span class="small">Left</span><b class="num">${qfmt(k.left,item)}</b></div><div><span class="small">Used so far</span><b class="num">${qfmt(k.used,item)}</b></div></div>
+    <label class="field" style="margin-top:14px"><span>Brought today (${escapeHtml(iv_unitOf(item))})</span><input id="bi-br" type="text" inputmode="decimal" value="${k.brought}"></label>
+    <p class="eyebrow" style="margin-top:16px">Waste</p>
+    <div class="row" style="gap:8px"><input id="bi-w" type="text" inputmode="decimal" placeholder="Amount (${escapeHtml(iv_unitOf(item))})" style="flex:1"><input id="bi-wr" type="text" placeholder="Reason (dropped, burnt)" style="flex:2"></div>
+    <p class="eyebrow" style="margin-top:16px">Swap</p>
+    <p class="small" style="margin:0 0 8px">Ran out, or using something else in its place? Sales from now on count the new item.</p>
+    <div class="row" style="gap:8px"><select id="bi-sw" class="grow"><option value="">Use instead…</option>${itemOptions()}</select></div>
+    <label class="row" style="gap:10px;margin-top:8px;cursor:pointer"><input type="checkbox" id="bi-always" style="width:22px;height:22px"><span>Also use it from now on (booth recipes and packing list)</span></label>
+    ${from.length?`<p class="small" style="color:var(--amb)">Today this is used in place of ${from.map(escapeHtml).join(', ')}. <button class="link" id="bi-unswap">Undo swap</button></p>`:''}
+    <div class="stick"><button class="btn go" id="bi-go">Save</button></div>
+    <button class="btn bad" id="bi-rm" style="width:100%;margin-top:6px">Remove from today (back to the commissary)</button>`);
+  s.querySelector('#bi-go').onclick=async()=>{
+    const d=liveDay(evId,dayId), br=Number(s.querySelector('#bi-br').value), w=Number(s.querySelector('#bi-w').value)||0, sw=s.querySelector('#bi-sw').value;
+    if(!isNaN(br) && Math.abs(br-sumBy(d.allocations,item))>1e-9){ const keep=(d.allocations||[]).find(x=>realItem(x.item)===item); d.allocations=(d.allocations||[]).filter(x=>realItem(x.item)!==item); if(br>0) d.allocations.push({id:keep?keep.id:uid('alloc'), item, qty:br}); }
+    if(w>0) (d.waste=d.waste||[]).push({id:uid('waste'), item, qty:w, reason:s.querySelector('#bi-wr').value.trim(), time:new Date().toISOString()});
+    if(sw && sw!==item){
+      // whatever was using this item now uses the new one; earlier swaps into this item follow along
+      const sws=Object.assign({}, d.swaps||{}); sws[item]={to:sw, at:new Date().toISOString()}; d.swaps=sws;
+      if(s.querySelector('#bi-always').checked) swapEverywhere(item, sw);
+    }
+    closeSheet(); render(); showToast(sw&&sw!==item?`Now using ${sw}`:'Saved'); await saveData(); };
+  const un=s.querySelector('#bi-unswap'); if(un) un.onclick=async()=>{ const d=liveDay(evId,dayId), sws=Object.assign({}, d.swaps||{}); from.forEach(x=>delete sws[x]); d.swaps=sws; closeSheet(); render(); await saveData(); };
+  s.querySelector('#bi-rm').onclick=async()=>{ if(!confirm(`Remove ${item} from today? What was brought goes back to the commissary.`)) return; const d=liveDay(evId,dayId); d.allocations=(d.allocations||[]).filter(x=>realItem(x.item)!==item); closeSheet(); render(); await saveData(); };
+}
+function closeDaySheet(evId, dayId){
+  const day=liveDay(evId,dayId), kit=dayKit(day);
+  const s=openSheet('Close day', `<p class="small" style="margin-top:0">Count what's left at the booth. Leftovers go back to the commissary; tick "Throw out" for anything that can't be kept.</p>
+    ${kit.map(k=>`<div class="cntrow"><span class="grow"><b>${escapeHtml(k.item)}</b><span class="small mute" style="display:block">app says ${qfmt(Math.max(0,k.left),k.item)} left</span>
+      <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:4px;cursor:pointer"><input type="checkbox" data-toss="${escapeHtml(k.item)}"> Throw out</label></span>
+      <input data-left="${escapeHtml(k.item)}" type="text" inputmode="decimal" value="${Math.max(0,Math.round(k.left*100)/100)}"><span class="small mute" style="width:30px">${escapeHtml(iv_unitOf(k.item))}</span></div>`).join('')}
+    <div class="stick"><button class="btn go" id="cd-go">Close day and send leftovers home</button></div>`);
+  s.querySelector('#cd-go').onclick=async()=>{
+    const d=liveDay(evId,dayId), cid=uid('close'), kk=dayKit(d); d.returns=d.returns||[]; d.waste=d.waste||[];
+    kk.forEach(k=>{ const inp=s.querySelector(`[data-left="${CSS.escape(k.item)}"]`); if(!inp) return; const counted=Math.max(0,Number(inp.value)||0), toss=s.querySelector(`[data-toss="${CSS.escape(k.item)}"]`).checked;
+      const exp=Math.max(0,k.left);
+      if(toss){ if(counted>0) d.waste.push({id:uid('waste'), item:k.item, qty:counted, reason:'thrown out at close', closeId:cid, time:new Date().toISOString()}); }
+      else if(counted>0) d.returns.push({id:uid('ret'), item:k.item, qty:counted, closeId:cid, time:new Date().toISOString()});
+      if(exp-counted>1e-9) d.waste.push({id:uid('waste'), item:k.item, qty:Math.round((exp-counted)*100)/100, reason:'count difference at close', closeId:cid, time:new Date().toISOString()}); });
+    d.kitClosed=true; closeSheet(); render(); showToast('Day closed · leftovers back in the commissary'); await saveData(); };
 }
 
 /* ===================== VENUE ANALYSIS TAB ===================== */
@@ -2659,6 +3345,7 @@ const ICONS = {
   bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4Z"/><path d="M10 21h4"/>', search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
   chart:'<path d="M4 20V10M10 20V4M16 20v-7"/>', list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', bank:'<path d="M3 10h18L12 4Z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
   calc:'<path d="M6 3h12v18H6Z"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>', check:'<path d="M5 12l5 5L20 7"/>',
+  ticket:'<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4Z"/><path d="M13 5v14" stroke-dasharray="2 2"/>',
   edit:'<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m14 6 4 4"/>',
   burger:'<path d="M4 10a8 5 0 0 1 16 0Z"/><path d="M3 13.5h18"/><path d="M4 17h16a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3Z"/>',
   pot:'<path d="M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/><path d="M2 10h20M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/>',
@@ -2708,8 +3395,9 @@ function buildLedger(){
   const L=[], add=o=>{ if(o.date && (o.amount>0 || (o.type==='adjust' && o.amount))) L.push(o); };
   (state.popupEvents||[]).forEach(ev=>(ev.days||[]).forEach(d=>{
     const g={};
-    (d.entries||[]).forEach(x=>{ const date=dkey(x.time||Date.now()), pay=x.payment||'Cash', k=date+'|'+pay;
-      if(!g[k]) g[k]={date,pay,amt:0,n:0,ts:x.time||''}; g[k].amt+=lineUnitPrice(x)*(x.qty||1); g[k].n+=(x.qty||1); if((x.time||'')>g[k].ts) g[k].ts=x.time; });
+    (d.entries||[]).forEach(x=>{ const date=dkey(x.time||Date.now()), ps=Object.entries(linePays(x));
+      ps.forEach(([pay,amt],i)=>{ const k=date+'|'+pay;
+      if(!g[k]) g[k]={date,pay,amt:0,n:0,ts:x.time||''}; g[k].amt+=Number(amt)||0; if(i===0) g[k].n+=(x.qty||1); if((x.time||'')>g[k].ts) g[k].ts=x.time; }); });
     Object.values(g).forEach(s=>add({key:'sale|'+d.id+'|'+s.date+'|'+s.pay, date:s.date, ts:s.ts, type:'in', amount:s.amt, account:payAccount(s.pay), cat:'sales', title:'Pop-up sales, '+s.pay, sub:ev.name+' · '+(d.label||'')+' · '+s.n+' items', src:'sale', evId:ev.id, dayId:d.id, pay:s.pay}));
     const first=(d.entries||[]).map(x=>x.time).filter(Boolean).sort()[0] || ((d.expenses||[])[0]||{}).date;
     const dd=d.date || (first?dkey(first):'');
@@ -3089,9 +3777,9 @@ const DEFAULT_RECIPES = [
     ingredients:[{item:'Mayonnaise',qty:3500},{item:'Fresh Basil',qty:250},{item:'Black Pepper - Ground',qty:15}], notes:''},
   {id:'rx-sisig-aioli', kind:'sauce', name:'Sisig Aioli', stockItem:'Sisig Aioli', yieldQty:3732, yieldUnit:'g', color:'#12A366',
     ingredients:[{item:'Mayonnaise',qty:3500},{item:'Knorr Seasoning',qty:100},{item:'Fresh Kalamansi',qty:92,label:'Calamansi juice'},{item:'Datu Puti Vinegar',qty:30,label:'Vinegar (20 g white + 10 g regular)'},{item:'Black Pepper - Ground',qty:10}], notes:''},
-  {id:'rx-bacon', kind:'patty', name:'BeefX Bacon', stockItem:'BeefX Bacon Patties (Siga)', yieldQty:90, yieldUnit:'pcs', color:'#FFCF26', sticker:'bacon',
+  {id:'rx-bacon', kind:'patty', name:'BeefX Bacon', stockItem:'BeefX Bacon Patties', yieldQty:90, yieldUnit:'pcs', color:'#FFCF26', sticker:'bacon',
     ingredients:[{item:'Ground Beef',qty:5130},{item:'Bacon Bits',qty:5130},{item:'Iodized Salt',qty:18},{item:'Black Pepper - Ground',qty:27}], notes:'57 g beef + 57 g bacon bits per patty.'},
-  {id:'rx-bongga', kind:'patty', name:'Bongga (BeefX Longganisa)', stockItem:'BeefX Longganisa Patties (Bongga)', yieldQty:90, yieldUnit:'pcs', color:'#F05B53', sticker:'longganisa',
+  {id:'rx-bongga', kind:'patty', name:'Bongga (BeefX Longganisa)', stockItem:'BeefX Longganisa Patties', yieldQty:90, yieldUnit:'pcs', color:'#F05B53', sticker:'longganisa',
     ingredients:[{item:'Ground Beef',qty:5130},{item:'Longganisa Bits',qty:5130},{item:'Iodized Salt',qty:18},{item:'Black Pepper - Ground',qty:27}], notes:'57 g beef + 57 g longganisa per patty.'},
   {id:'rx-siga', kind:'patty', name:'Siga (BeefX Sisig)', stockItem:'BeefX Sisig Patties', yieldQty:88, yieldUnit:'pcs', color:'#77BF48', sticker:'sisig',
     ingredients:[{item:'Ground Beef',qty:5000},{item:'CDO Sisig Meat',qty:5000,label:'CDO sisig (unseasoned)'},{item:'Iodized Salt',qty:90,label:'Salt (50 g into the beef, 40 g into the sisig)'},{item:'Knorr Seasoning',qty:60,label:'Knorr (4 tbsp)'},{item:'Black Pepper - Ground',qty:20},{item:'Garlic powder',qty:20},{item:'Onion powder',qty:20},{item:'Sugar',qty:50,label:'Sugar (for the crust)'}],
@@ -3099,7 +3787,7 @@ const DEFAULT_RECIPES = [
 ];
 const prepUI = { kind:'sauce' };
 function getRecipes(all){
-  const saved = state.recipes||[], out = DEFAULT_RECIPES.map(d=>saved.find(r=>r.id===d.id)||d);
+  const saved = (state.recipes||[]).map(r=>ITEM_RENAME[r.stockItem]?Object.assign({},r,{stockItem:ITEM_RENAME[r.stockItem]}):r), out = DEFAULT_RECIPES.map(d=>saved.find(r=>r.id===d.id)||d);
   saved.forEach(r=>{ if(!DEFAULT_RECIPES.some(d=>d.id===r.id)) out.push(r); });
   return out.filter(r=>all||!r.archived);
 }
@@ -3480,6 +4168,7 @@ function renderSetup(){
   if(!APPS_SCRIPT_URL){ renderSetup(); return; }
   const hadPending = hasPending();
   await loadData(true);
+  if(!hasLoadedOnce && startOffline()) showToast("No internet. Showing your last saved data; new sales stay on this phone.");
   render();
   await takeUrlAlert();
   if(hadPending && hasLoadedOnce){
@@ -3489,7 +4178,15 @@ function renderSetup(){
   // Coming back to the app (switching from another app, unlocking the phone) pulls in
   // what other devices logged. It is not a timer, and because loads merge, it can never
   // overwrite anything on this device.
+  // Back online after opening with no internet: connect, merge what was logged offline, save it.
+  const reconnect = async ()=>{
+    if(hasLoadedOnce){ if(hasPending()) saveData(); return; }
+    const ok = await loadData(true);
+    if(ok){ const busy=document.querySelector(".overlay"); if(!busy) render(); else updateSyncBadge(); if(hasPending()){ const saved=await saveData(); if(saved) showToast("Back online · offline sales saved to the Sheet"); } }
+  };
+  addEventListener("online", reconnect);
   document.addEventListener("visibilitychange", async ()=>{
+    if(document.visibilityState==="visible" && !hasLoadedOnce && offlineMode) return reconnect();
     if(document.visibilityState!=="visible" || !hasLoadedOnce || isWriting) return;
     const ok = await loadData(false);
     const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
